@@ -42,6 +42,7 @@
     "postcss-load-config": "^6.0.1",
     "serve": "^14.2.8",
     "tailwindcss": "^4.3.5",
+    "tsrs": "^7.1.0-beta.tsrs9",
     "typescript": "^7.0.2"
   },
   "lint-staged": {
