@@ -42,7 +42,7 @@ export default function HomePage() {
         <div className="flex flex-wrap gap-3">
           <Link
             href="/docs/installation"
-            className={`rounded-lg bg-[#d72c28] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#c12824] ${focusRing}`}
+            className={`bg-brand hover:bg-brand-hover rounded-lg px-5 py-2.5 text-sm font-medium text-white transition-colors ${focusRing}`}
           >
             Get started
           </Link>
