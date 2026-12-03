@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { Card, Cards } from "fumadocs-ui/components/card";
+import Link from "next/link";
 
 export const metadata = {
   title: "OpenBangla Keyboard",
@@ -35,7 +35,7 @@ export default function HomePage() {
       <section className="flex flex-col items-start gap-6">
         <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">OpenBangla Keyboard</h1>
         <p className="text-xl sm:text-2xl">Write Bangla on Linux, macOS, and Windows.</p>
-        <p className="max-w-xl text-fd-muted-foreground">
+        <p className="text-fd-muted-foreground max-w-xl">
           A free and open-source Bangla keyboard. Type phonetically or with a layout you already
           know, and pick from word suggestions as you write.
         </p>
@@ -48,7 +48,7 @@ export default function HomePage() {
           </Link>
           <a
             href="https://github.com/OpenBangla/OpenBangla-Keyboard"
-            className={`rounded-lg border border-fd-border px-5 py-2.5 text-sm font-medium transition-colors hover:bg-fd-accent ${focusRing}`}
+            className={`border-fd-border hover:bg-fd-accent rounded-lg border px-5 py-2.5 text-sm font-medium transition-colors ${focusRing}`}
           >
             View on GitHub
           </a>
@@ -64,7 +64,7 @@ export default function HomePage() {
         </Cards>
       </section>
 
-      <footer className="border-t border-fd-border pt-8 text-sm text-fd-muted-foreground">
+      <footer className="border-fd-border text-fd-muted-foreground border-t pt-8 text-sm">
         Free software under the GPL-3.0 license.{" "}
         <Link href="/docs/contributing" className="underline underline-offset-4">
           Contributions are welcome.

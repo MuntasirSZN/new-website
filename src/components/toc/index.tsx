@@ -1,6 +1,7 @@
 "use client";
 import * as Primitive from "fumadocs-core/toc";
 import { type ComponentProps, createContext, use, useRef } from "react";
+
 import { cn } from "../../lib/cn";
 import { mergeRefs } from "../../lib/merge-refs";
 

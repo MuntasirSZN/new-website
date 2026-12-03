@@ -21,8 +21,8 @@ export function ContributorRow({
   const profileUrl = login ? `https://github.com/${login}` : null;
 
   return (
-    <tr className="border-t border-fd-border transition-colors hover:bg-fd-accent/40">
-      <td className="px-3 py-2.5 text-right tabular-nums text-fd-muted-foreground sm:px-4">
+    <tr className="border-fd-border hover:bg-fd-accent/40 border-t transition-colors">
+      <td className="text-fd-muted-foreground px-3 py-2.5 text-right tabular-nums sm:px-4">
         {rank}
       </td>
       <td className="px-3 py-2.5 sm:px-4">
@@ -33,7 +33,7 @@ export function ContributorRow({
               href={profileUrl}
               target="_blank"
               rel="noreferrer"
-              className={`text-fd-card-foreground transition-colors hover:text-brand-text ${focusRing}`}
+              className={`text-fd-card-foreground hover:text-brand-text transition-colors ${focusRing}`}
             >
               {name}
             </a>
@@ -41,13 +41,13 @@ export function ContributorRow({
             <span className="text-fd-card-foreground">{name}</span>
           )}
           {name.endsWith("[bot]") && (
-            <span className="rounded border border-fd-border px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-fd-muted-foreground">
+            <span className="border-fd-border text-fd-muted-foreground rounded border px-1.5 py-0.5 text-[10px] tracking-wide uppercase">
               bot
             </span>
           )}
         </span>
       </td>
-      <td className="px-3 py-2.5 text-right font-medium tabular-nums text-fd-foreground sm:px-4">
+      <td className="text-fd-foreground px-3 py-2.5 text-right font-medium tabular-nums sm:px-4">
         {commits}
       </td>
     </tr>

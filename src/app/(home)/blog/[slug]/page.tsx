@@ -1,9 +1,7 @@
 // https://nextjs.org/docs/messages/generate-static-params
 
 import { notFound } from "next/navigation";
-import { blogAuthors, blogSource } from "@/lib/source";
-import { findPost, getPosts } from "@/lib/blog";
-import { getMDXComponents } from "@/components/mdx";
+
 import {
   BlogAuthors,
   BlogBackLink,
@@ -16,6 +14,9 @@ import {
   BlogTags,
   BlogTitle,
 } from "@/components/blog";
+import { getMDXComponents } from "@/components/mdx";
+import { findPost, getPosts } from "@/lib/blog";
+import { blogAuthors, blogSource } from "@/lib/source";
 
 export default async function Page(props: PageProps<"/blog/[slug]">) {
   const { slug } = await props.params;

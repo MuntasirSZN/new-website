@@ -23,7 +23,7 @@ export function ContributorAvatar({ name, avatar }: { name: string; avatar?: str
   return (
     <span
       aria-hidden
-      className="relative flex size-6 shrink-0 items-center justify-center overflow-hidden rounded-full border border-fd-border bg-fd-muted text-[10px] font-medium uppercase tracking-wide text-fd-muted-foreground"
+      className="border-fd-border bg-fd-muted text-fd-muted-foreground relative flex size-6 shrink-0 items-center justify-center overflow-hidden rounded-full border text-[10px] font-medium tracking-wide uppercase"
     >
       {initials(name)}
       {avatar && !failed && (

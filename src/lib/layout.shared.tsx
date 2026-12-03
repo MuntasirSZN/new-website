@@ -1,10 +1,12 @@
 // https://www.fumadocs.dev/docs/ui/layouts
 
 import type { BaseLayoutProps } from "fumadocs-ui/layouts/shared";
-import { gitConfig } from "./shared";
 import { BookHeart, BookIcon, BookText } from "lucide-react";
 import Image from "next/image";
+
 import icon from "@/app/icon.svg";
+
+import { gitConfig } from "./shared";
 
 export function baseOptions(): BaseLayoutProps {
   return {

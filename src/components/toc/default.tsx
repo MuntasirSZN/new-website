@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "@fuma-translate/react";
 import * as Primitive from "fumadocs-core/toc";
 import {
   type ComponentProps,
@@ -9,10 +10,10 @@ import {
   useRef,
   useState,
 } from "react";
+
 import { cn } from "../../lib/cn";
-import { useTOCItems } from "./index";
 import { mergeRefs } from "../../lib/merge-refs";
-import { useTranslations } from "@fuma-translate/react";
+import { useTOCItems } from "./index";
 
 interface ComputedSVG {
   width: number;
@@ -76,7 +77,7 @@ export function TOCItems({ ref, className, thumbBox = true, children, ...props }
               textAnchor="middle"
               alignmentBaseline="central"
               dominantBaseline="middle"
-              className="fill-fd-primary-foreground font-medium text-xs leading-none font-mono rtl:-scale-x-100"
+              className="fill-fd-primary-foreground font-mono text-xs leading-none font-medium rtl:-scale-x-100"
             >
               {item._step}
             </text>
@@ -146,7 +147,7 @@ export function TOCEmpty() {
   const t = useTranslations({ note: "table of contents" });
 
   return (
-    <div className="rounded-lg border bg-fd-card p-3 text-xs text-fd-muted-foreground">
+    <div className="bg-fd-card text-fd-muted-foreground rounded-lg border p-3 text-xs">
       {t("No Headings")}
     </div>
   );
@@ -204,7 +205,7 @@ function ThumbTrack({ computed, thumbBox }: { computed: ComputedSVG; thumbBox: b
   return (
     <div
       ref={ref}
-      className="absolute top-0 inset-s-0 origin-center rtl:-scale-x-100"
+      className="absolute inset-s-0 top-0 origin-center rtl:-scale-x-100"
       style={{
         width: computed.width,
         height: computed.height,
@@ -225,7 +226,7 @@ function ThumbTrack({ computed, thumbBox }: { computed: ComputedSVG; thumbBox: b
       </svg>
       {thumbBox && (
         <div
-          className="absolute left-0 size-1 bg-fd-primary rounded-full [offset-distance:var(--offset-distance,0)] opacity-(--opacity,0) transition-[opacity,offset-distance]"
+          className="bg-fd-primary absolute left-0 size-1 rounded-full opacity-(--opacity,0) transition-[opacity,offset-distance] [offset-distance:var(--offset-distance,0)]"
           style={{
             offsetPath: `path("${computed.d}")`,
           }}
@@ -303,7 +304,7 @@ export function TOCItem({
                 textAnchor="middle"
                 alignmentBaseline="central"
                 dominantBaseline="middle"
-                className="fill-fd-muted-foreground font-medium text-xs leading-none font-mono rtl:-scale-x-100"
+                className="fill-fd-muted-foreground font-mono text-xs leading-none font-medium rtl:-scale-x-100"
               >
                 {item._step}
               </text>

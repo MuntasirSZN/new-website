@@ -1,7 +1,8 @@
-import { blogAuthors, blogSource } from "@/lib/source";
-import { getPosts } from "@/lib/blog";
-import { BlogCards } from "@/components/blog";
 import { Metadata } from "next";
+
+import { BlogCards } from "@/components/blog";
+import { getPosts } from "@/lib/blog";
+import { blogAuthors, blogSource } from "@/lib/source";
 
 export const metadata: Metadata = {
   title: "Blog | OpenBangla Keyboard",

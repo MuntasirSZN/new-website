@@ -1,11 +1,12 @@
 "use client";
+import { useCopyButton } from "fumadocs-ui/utils/use-copy-button";
 import { ChevronDown, ShareIcon } from "lucide-react";
 import { useState } from "react";
+
+import { cn } from "../../lib/cn";
 import { TOCScrollArea, useTOCItems } from "../toc";
 import { TOCItem, TOCItems } from "../toc/default";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../ui/collapsible";
-import { useCopyButton } from "fumadocs-ui/utils/use-copy-button";
-import { cn } from "../../lib/cn";
 
 const buttonClass =
   "inline-flex items-center gap-2 rounded-lg px-3 py-2 font-medium transition-all duration-150 hover:bg-fd-accent hover:text-fd-accent-foreground active:scale-95";
@@ -24,7 +25,7 @@ export function BlogPanel() {
     <Collapsible
       open={open}
       onOpenChange={setOpen}
-      className="fixed bottom-2 left-1/2 z-20 w-full max-w-[calc(100%-1rem)] -translate-x-1/2 rounded-xl border bg-fd-secondary/80 p-1 text-sm shadow-md backdrop-blur-sm sm:bottom-4 sm:max-w-100"
+      className="bg-fd-secondary/80 fixed bottom-2 left-1/2 z-20 w-full max-w-[calc(100%-1rem)] -translate-x-1/2 rounded-xl border p-1 text-sm shadow-md backdrop-blur-sm sm:bottom-4 sm:max-w-100"
     >
       <CollapsibleContent>
         <TOCScrollArea className="max-h-[min(600px,calc(100vh-7.5rem))]">

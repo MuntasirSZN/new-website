@@ -17,11 +17,12 @@
  * Requires the GITHUB_TOKEN environment variable (see .env.example).
  */
 
-import { $ } from "bun";
 import { existsSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
+
+import { $ } from "bun";
 
 // ---------------------------------------------------------------------------
 // Config

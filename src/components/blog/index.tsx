@@ -1,11 +1,12 @@
-import Link from "fumadocs-core/link";
 import { Image } from "fumadocs-core/framework";
+import Link from "fumadocs-core/link";
 import type { TOCItemType } from "fumadocs-core/toc";
-import { TOCProvider } from "../toc";
 import { ChevronLeftIcon, ChevronRightIcon, CornerLeftUpIcon, TagIcon } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
-import { cn } from "../../lib/cn";
+
 import type { BlogAuthor, BlogPost, BlogTag } from "../../lib/blog";
+import { cn } from "../../lib/cn";
+import { TOCProvider } from "../toc";
 import { BlogPanel } from "./panel";
 
 const dateFormat = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });
@@ -31,7 +32,7 @@ export function BlogCard({ post }: { post: BlogPost }) {
   return (
     <Link
       href={post.url}
-      className="group flex flex-col overflow-hidden rounded-2xl border bg-fd-card shadow-sm transition-colors hover:bg-fd-accent hover:text-fd-accent-foreground"
+      className="group bg-fd-card hover:bg-fd-accent hover:text-fd-accent-foreground flex flex-col overflow-hidden rounded-2xl border shadow-sm transition-colors"
     >
       {post.image && (
         <Image
@@ -45,7 +46,7 @@ export function BlogCard({ post }: { post: BlogPost }) {
       )}
       <div className="flex flex-1 flex-col p-4">
         <p className="font-medium">{post.title}</p>
-        <p className="text-sm text-fd-muted-foreground empty:hidden">{post.description}</p>
+        <p className="text-fd-muted-foreground text-sm empty:hidden">{post.description}</p>
         <div className="mt-auto flex flex-row items-center pt-4">
           {post.authors.map(
             (author) =>
@@ -57,11 +58,11 @@ export function BlogCard({ post }: { post: BlogPost }) {
                   title={author.name}
                   width={24}
                   height={24}
-                  className="-ms-2 size-6 rounded-full border-2 border-fd-card first:ms-0 group-hover:border-fd-accent"
+                  className="border-fd-card group-hover:border-fd-accent -ms-2 size-6 rounded-full border-2 first:ms-0"
                 />
               ),
           )}
-          {post.date && <BlogDate date={post.date} className="ms-auto text-xs text-fd-primary" />}
+          {post.date && <BlogDate date={post.date} className="text-fd-primary ms-auto text-xs" />}
         </div>
       </div>
     </Link>
@@ -153,7 +154,7 @@ export function BlogAuthors({
             <span className="flex flex-col leading-tight">
               <span className="font-medium">{author.name}</span>
               {author.title && (
-                <span className="text-xs text-fd-muted-foreground">{author.title}</span>
+                <span className="text-fd-muted-foreground text-xs">{author.title}</span>
               )}
             </span>
           </>
@@ -163,7 +164,7 @@ export function BlogAuthors({
           <a
             key={author.name}
             href={author.url}
-            className="inline-flex items-center gap-2 text-sm transition-colors hover:text-fd-primary"
+            className="hover:text-fd-primary inline-flex items-center gap-2 text-sm transition-colors"
           >
             {content}
           </a>
@@ -186,12 +187,12 @@ export function BlogTags({
 
   return (
     <div {...props} className={cn("flex flex-row flex-wrap items-center gap-2", className)}>
-      <TagIcon className="size-4 text-fd-muted-foreground" />
+      <TagIcon className="text-fd-muted-foreground size-4" />
       {tags.map((tag) => (
         <Link
           key={tag.slug}
           href={tag.url}
-          className="rounded-lg bg-fd-primary px-1.5 py-0.5 font-mono text-sm text-fd-primary-foreground"
+          className="bg-fd-primary text-fd-primary-foreground rounded-lg px-1.5 py-0.5 font-mono text-sm"
         >
           {tag.name}
         </Link>
@@ -262,7 +263,7 @@ function PostLink({
         className,
       )}
     >
-      <span className="inline-flex items-center gap-1 text-xs text-fd-muted-foreground">
+      <span className="text-fd-muted-foreground inline-flex items-center gap-1 text-xs">
         {children}
       </span>
       <span className="font-medium">{post.title}</span>
@@ -288,11 +289,11 @@ export function BlogTagCards({
         <Link
           key={tag.slug}
           href={tag.url}
-          className="flex flex-row items-center gap-2 rounded-lg border bg-fd-card px-2 py-1 font-mono text-fd-card-foreground transition-colors hover:bg-fd-accent hover:text-fd-accent-foreground"
+          className="bg-fd-card text-fd-card-foreground hover:bg-fd-accent hover:text-fd-accent-foreground flex flex-row items-center gap-2 rounded-lg border px-2 py-1 font-mono transition-colors"
         >
-          <TagIcon className="size-3.5 shrink-0 text-fd-muted-foreground" />
+          <TagIcon className="text-fd-muted-foreground size-3.5 shrink-0" />
           <span className="font-medium">{tag.name}</span>
-          <span className="ms-auto text-sm text-fd-muted-foreground">{tag.count}</span>
+          <span className="text-fd-muted-foreground ms-auto text-sm">{tag.count}</span>
         </Link>
       ))}
     </div>

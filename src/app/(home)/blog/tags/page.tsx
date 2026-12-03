@@ -1,6 +1,6 @@
-import { blogSource } from "@/lib/source";
-import { getPosts, getTags } from "@/lib/blog";
 import { BlogHeader, BlogTagCards, BlogTitle } from "@/components/blog";
+import { getPosts, getTags } from "@/lib/blog";
+import { blogSource } from "@/lib/source";
 
 export default function Page() {
   const tags = getTags(getPosts(blogSource.getPages()));

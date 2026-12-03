@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
-import { blogAuthors, blogSource } from "@/lib/source";
-import { getPosts, getTagPosts, getTags } from "@/lib/blog";
+
 import { BlogCards, BlogHeader, BlogTitle } from "@/components/blog";
+import { getPosts, getTagPosts, getTags } from "@/lib/blog";
+import { blogAuthors, blogSource } from "@/lib/source";
 
 export default async function Page(props: PageProps<"/blog/tags/[tag]">) {
   const { tag } = await props.params;

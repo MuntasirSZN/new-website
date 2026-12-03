@@ -1,7 +1,9 @@
 // https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
 
 import { Geist, Geist_Mono, Noto_Sans_Bengali } from "next/font/google";
+
 import { Provider } from "@/components/provider";
+
 import "./global.css";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
@@ -19,7 +21,7 @@ export default function Layout({ children }: LayoutProps<"/">) {
       className={`${geist.variable} ${geistMono.variable} ${bengali.variable}`}
       suppressHydrationWarning
     >
-      <body className="flex flex-col min-h-screen">
+      <body className="flex min-h-screen flex-col">
         <Provider>{children}</Provider>
       </body>
     </html>
