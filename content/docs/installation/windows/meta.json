@@ -1,4 +1,4 @@
 {
   "title": "Windows",
-  "defaultOpen": true
+  "pages": ["index"]
 }
