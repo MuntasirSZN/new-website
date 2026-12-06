@@ -1,3 +1,14 @@
 {
-  "pages": ["index", "gnome", "kde", "cinnamon", "mate", "lxqt", "lxde", "cosmic", "unity"]
+  "pages": [
+    "index",
+    "gnome",
+    "kde",
+    "niri-umbriel",
+    "cinnamon",
+    "mate",
+    "lxqt",
+    "lxde",
+    "cosmic",
+    "unity"
+  ]
 }
