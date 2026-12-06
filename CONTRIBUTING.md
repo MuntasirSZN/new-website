@@ -5,6 +5,7 @@ Thank you for your interest in contributing to the OpenBangla website! We welcom
 ## Reporting Bugs
 
 When reporting a bug, please include:
+
 - A clear description of the issue.
 - Steps to reproduce it.
 - Expected and actual behavior.
