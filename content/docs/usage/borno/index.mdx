@@ -3,7 +3,7 @@ title: Introduction
 description: Borno fixed layout introduction
 ---
 
-Borno (বর্ণ) হলো The Safeworks-এর মূল "Bornona" লেআউটের (১৯৯৬–১৯৯৮) Unicode রূপ। OmicronLab এই লেআউটটি একটু পরিবর্তন করে Unicode সমর্থন যোগ করেছে এবং OpenBangla Keyboard-এ এটি সরাসরি অভ্র কিবোর্ড (Avro Keyboard) থেকে আমদানি করা হয়েছে।
+Borno (বর্ণ) হলো The Safeworks-এর Bornona লেআউটের Unicode রূপ। OmicronLab এবং OpenBangla Keyboard Avro Keyboard-এর layout format থেকে এই Borno layout support ব্যবহার করে।
 
 <Callout type="info">
   <strong>লক্ষ করুন:</strong> এটি আজকের Codepotro "Borno" লেআউটের সঙ্গে মিলে না — এই লেআউটটি The
@@ -15,15 +15,15 @@ Borno (বর্ণ) হলো The Safeworks-এর মূল "Bornona" লে�
 - The Safeworks-এর মূল Bornona (১৯৯৬–১৯৯৮) লেআউটের Unicode রূপ; OmicronLab এটিকে Unicode সমর্থন দিয়ে সাজিয়েছেন।
 - AltGr লেয়ার নেই — Normal ও Shift, এই দুইটি লেয়ারেই সম্পূর্ণ বর্ণমালা রাখা হয়েছে।
 - পূর্ণ স্বরবর্ণের আলাদা কী নেই; `H` (হসন্ত) + কার পরপর টাইপ করলে Automatic Vowel Forming দিয়ে পূর্ণ স্বরবর্ণ তৈরি হয় — যেমন `H A` = আ, `H E` = এ, `H U` = উ।
-- অনুস্বার `Q` কী-তে (ং), ঙ `W` কী-তে — সবই ছড়ানো না, ঘনীভূত দুটি লেয়ারে।
+- অনুস্বার `q` কী-তে (ং), ঙ `Shift+Q`-তে — সবই ছড়ানো না, ঘনীভূত দুটি লেয়ারে।
 - হসন্তের অবস্থান Home রো-তে `H` — যুক্তবর্ণ লেখার সময় আঙুল দূরে যেতে হয় না।
-- যারা দুই লেয়ারেই শুধু কীবোর্ড চেপে টাইপ করতে অভ্যস্ত — Borno তাদের কাছে সবচেয়ে পরিচিত fixed লেআউট।
+- Normal ও Shift—শুধু এই দুই লেয়ার মুখস্থ রেখে বর্ণমালার মূল ম্যাপিং ব্যবহার করা যায়।
 
 Fixed Layout ভিত্তিক বাংলা লেখার নিয়মগুলো (Modern/Old টাইপিং স্টাইল, Automatic Vowel Forming, হসন্ত/ZWNJ/ZWJ, রেফ, চন্দ্রবিন্দু ঠিক করা, নাম্বার প্যাড ইত্যাদি) জানতে আগে [Fixed Layout Features](/docs/usage/fixed-layout-features) পৃষ্ঠাটি পড়ে নিন। পূর্ণ কী-ম্যাপিং [কী-ম্যাপ](/docs/usage/borno/keymap) পৃষ্ঠায় দেওয়া আছে।
 
 **বাংলা লেখা শুরু করা:**
 
-১) OBK-র কিবোর্ড লেআউট হিসেবে Borno সিলেক্ট করুন।
+১) OBK-র কিবোর্ড লেআউট হিসেবে Borno নির্বাচন করুন।
 
 ২) কিবোর্ড মোড বাংলা কীবোর্ডে নিয়ে আসুন।
 
@@ -33,12 +33,11 @@ Fixed Layout ভিত্তিক বাংলা লেখার নিয়�
 
 ![Borno লেআউট — Normal ও Shift লেয়ার](images/layout.webp)
 
-Borno-তে AltGr লেয়ার নেই; শুধু Normal ও Shift — এই দুইটি লেয়ারেই সব বর্ণ আছে। `Grave` কী (`` ` ``) থেকে ZWNJ ও Shift+`` ` `` থেকে ZWJ পাওয়া যায়।
+Borno-তে AltGr লেয়ার নেই; শুধু Normal ও Shift — এই দুইটি লেয়ারেই সব বর্ণ আছে। `Grave` কী (`` ` ``) থেকে Normal = ZWNJ, Shift+`` ` `` থেকে `~` পাওয়া যায়।
 
 <Callout type="info">
-  <strong>লক্ষ করুন:</strong> উপরের ছবিটি অভ্র কিবোর্ডের অফিসিয়াল লেআউট ফাইলে বসানো ছবি (Avro Keyboard
-  প্রকল্প / OmicronLab) থেকে নেওয়া হয়েছে। অভ্র কিবোর্ডের অফিসিয়াল Borno লেআউটে `Grave` কীর Shift অবস্থায়
-  `~` (টিলডা) থাকলেও OpenBangla Keyboard-র Borno-তে সেখানে ZWJ বসানো হয়েছে।
+  <strong>লক্ষ করুন:</strong> উপরের ছবিটি Avro Keyboard-এর upstream layout data থেকে নেওয়া লেআউট ছবি
+  (Avro Keyboard প্রকল্প / OmicronLab)।
 </Callout>
 
 ## উদাহরণ
@@ -85,4 +84,4 @@ Borno-তে AltGr লেয়ার নেই; শুধু Normal ও Shift �
   <code>H</code> + কার দেখা যাচ্ছে।
 </Callout>
 
-এই শব্দগুলো হুবহু টাইপ করে দেখুন, তারপর [Fixed Layout Features](/docs/usage/fixed-layout-features)-এর নিয়মগুলো মিলিয়ে নিন।
+এই শব্দগুলো ঠিকভাবে টাইপ করে পরীক্ষা করুন, তারপর [Fixed Layout Features](/docs/usage/fixed-layout-features)-এর নিয়মগুলো মিলিয়ে নিন।
