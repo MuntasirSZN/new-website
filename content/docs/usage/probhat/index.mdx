@@ -3,22 +3,22 @@ title: Introduction
 description: Probhat fixed layout introduction
 ---
 
-Probhat (প্রভাত) হলো Shabab Mustafa-এর তৈরি একটি জনপ্রিয় Fixed Keyboard Layout ভিত্তিক বাংলা লেআউট। এই লেআউটটি OpenBangla Keyboard-এ সরাসরি অভ্র কিবোর্ড (Avro Keyboard) থেকে আমদানি করা হয়েছে।
+Probhat (প্রভাত) হলো Ekushey প্রকল্পে তৈরি একটি fixed-layout বাংলা কিবোর্ড। OpenBangla Keyboard Avro Keyboard-এর layout format থেকে এই layout support ব্যবহার করে।
 
 **এই লেআউটের বৈশিষ্ট্য**
 
-- Shabab Mustafa-এর তৈরি আরেকটি জনপ্রিয় fixed লেআউট; অভ্র কিবোর্ডে যুক্ত হয়েছে।
-- কার Normal লেয়ারে, পূর্ণ স্বরবর্ণ AltGr লেয়ারে; শ/ষ/স-এর বণ্টন অন্য লেআউট থেকে ভিন্ন (`S` = স, `Shift+S` = ষ)।
+- Ekushey প্রকল্পে তৈরি fixed layout হিসেবে Avro Keyboard এবং OpenBangla Keyboard-এ ব্যবহৃত হয়।
+- কার ও পূর্ণ স্বরবর্ণ Normal/Shift লেয়ারে; শ/ষ/স-এর বণ্টন অন্য লেআউট থেকে ভিন্ন (`S` = স, `Shift+S` = ষ)।
 - AltGr/Shift+AltGr লেয়ারে ঌ, ৠ, ৡ, ৢ, ৣ, ঽ, ৗ, ৸, ৹-সহ বিরল বর্ণ/চিহ্ন।
-- `Grave` কী-তে Normal = ZWJ, Shift = `~` — Avro Easy-এর ঠিক উল্টো (Avro Easy-এ Normal = ZWNJ)।
+- `Grave` কী-তে Normal = ZWJ, Shift = `~` — Avro Easy-তে Normal = ZWNJ, Shift = ZWJ; Probhat-এ Normal = ZWJ, Shift = `~`।
 - Shift লেয়ারের ডিজিট রোতে `@`, `#`, `%`, `^`-এর মতো কিছু ASCII চিহ্ন অপরিবর্তিত রাখা হয়েছে।
-- যারা Avro Easy পছন্দ করেন কিন্তু Grave কীর আচরণ ভিন্ন চান — Probhat একটি ভালো বিকল্প।
+- Grave কী-এর ক্ষেত্রে Avro Easy থেকে ভিন্ন আচরণ ব্যবহার করতে চাইলে Probhat আলাদা choice।
 
 Fixed Layout ভিত্তিক বাংলা লেখার নিয়মগুলো (Modern/Old টাইপিং স্টাইল, Automatic Vowel Forming, হসন্ত/ZWNJ/ZWJ, রেফ, চন্দ্রবিন্দু ঠিক করা, নাম্বার প্যাড ইত্যাদি) জানতে আগে [Fixed Layout Features](/docs/usage/fixed-layout-features) পৃষ্ঠাটি পড়ে নিন। পূর্ণ কী-ম্যাপিং [কী-ম্যাপ](/docs/usage/probhat/keymap) পৃষ্ঠায় দেওয়া আছে।
 
 **বাংলা লেখা শুরু করা:**
 
-১) OBK-র কিবোর্ড লেআউট হিসেবে Probhat সিলেক্ট করুন।
+১) OBK-র কিবোর্ড লেআউট হিসেবে Probhat নির্বাচন করুন।
 
 ২) কিবোর্ড মোড বাংলা কীবোর্ডে নিয়ে আসুন।
 
@@ -33,10 +33,10 @@ AltGr ও Shift+AltGr লেয়ারে ঌ, ৠ, ৡ, ৢ, ৣ, ঽ, ৗ, �
 ![Probhat লেআউট — AltGr ও Shift+AltGr লেয়ার](images/layout-altgr.webp)
 
 <Callout type="info">
-  <strong>লক্ষ করুন:</strong> উপরের ছবিগুলো অভ্র কিবোর্ডের অফিসিয়াল লেআউট ফাইলে বসানো ছবি (Avro Keyboard
-  প্রকল্প / OmicronLab) থেকে নেওয়া হয়েছে। Probhat-এ `Grave` কী (`` ` ``) Normal অবস্থায় ZWJ দেয়, আর
-  Shift+`` ` `` থেকে `~` (টিলডা) পাওয়া যায়। এছাড়া Shift লেয়ারের ডিজিট রোতে `@`, `#`, `%`, `^`-এর মতো
-  কিছু ASCII চিহ্ন অপরিবর্তিত রাখা হয়েছে।
+  <strong>লক্ষ করুন:</strong> উপরের ছবিগুলো Avro Keyboard-এর upstream layout data থেকে নেওয়া লেআউট ছবি
+  (Avro Keyboard প্রকল্প / OmicronLab) থেকে নেওয়া হয়েছে। Probhat-এ `Grave` কী (`` ` ``) Normal অবস্থায়
+  ZWJ দেয়, আর Shift+`` ` `` থেকে `~` (টিলডা) পাওয়া যায়। এছাড়া Shift লেয়ারের ডিজিট রোতে `@`, `#`,
+  `%`, `^`-এর মতো কিছু ASCII চিহ্ন অপরিবর্তিত রাখা হয়েছে।
 </Callout>
 
 ## উদাহরণ
@@ -76,4 +76,4 @@ AltGr ও Shift+AltGr লেয়ারে ঌ, ৠ, ৡ, ৢ, ৣ, ঽ, ৗ, �
 
 `` `Shift+X` `` মানে `Shift` চেপে `X` কী; `` `AltGr+G` `` মানে `AltGr` চেপে `G` কী; `` `H` `` হলো হসন্ত কী।
 
-এই শব্দগুলো হুবহু টাইপ করে দেখুন, তারপর [Fixed Layout Features](/docs/usage/fixed-layout-features)-এর নিয়মগুলো মিলিয়ে নিন।
+এই শব্দগুলো ঠিকভাবে টাইপ করে পরীক্ষা করুন, তারপর [Fixed Layout Features](/docs/usage/fixed-layout-features)-এর নিয়মগুলো মিলিয়ে নিন।
