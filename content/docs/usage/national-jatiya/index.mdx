@@ -3,22 +3,22 @@ title: Introduction
 description: National (Jatiya) fixed layout introduction
 ---
 
-National (Jatiya) (জাতীয়) হলো Bangladesh Computer Council (BCC)-এর তৈরি "Bangla Jatiyo Keyboard" বা জাতীয় কিবোর্ড লেআউটের Fixed Keyboard Layout ভিত্তিক রূপ। এটি বর্তমানে সবচেয়ে জনপ্রিয় লেআউটগুলোর একটি এবং বাংলা কিবোর্ডের মানক লেআউট হিসেবে বিবেচিত। OpenBangla Keyboard-এ এই লেআউটটি অভ্র কিবোর্ড (Avro Keyboard) থেকে আমদানি করা হয়েছে।
+National (Jatiya) (জাতীয়) হলো Bangladesh Computer Council (BCC) তৈরি Bangla Jatiyo Keyboard-এর fixed-layout রূপ। BCC-এর layout design এবং বাংলাদেশ মান সংস্থার ঘোষিত কাঠামোর সাথে সংশ্লিষ্ট।
 
 **এই লেআউটের বৈশিষ্ট্য**
 
 - Bangladesh Computer Council (BCC)-এর "Bangla Jatiyo Keyboard" (জাতীয় কিবোর্ড) — বাংলাদেশের সরকারি বাংলা কিবোর্ড মান।
-- সরকারি দপ্তর, অফিস-আদালত ও শিক্ষা প্রতিষ্ঠানে বহুল ব্যবহৃত; সবচেয়ে জনপ্রিয় fixed লেআউটগুলোর একটি।
+- বাংলাদেশ কম্পিউটার কাউন্সিলের জাতীয় keyboard layout হিসেবে ব্যবহারের জন্য তৈরি।
 - কার Normal লেয়ারে, পূর্ণ স্বরবর্ণ AltGr লেয়ারে; AltGr ও Shift+AltGr-এ ঋ, ৠ, ৡ, ৢ, ৣ, ঽ, ৺-সহ বিরল বর্ণ/চিহ্ন রাখা আছে।
-- OpenBangla Keyboard-এ মানকের সাথে তিনটি AltGr শর্টকাট যোগ করা হয়েছে: `AltGr+0` = ৹, `AltGr+J` = ক্ষ, `AltGr+K` = ৎ।
+- OpenBangla Keyboard-এ মানকের সাথে একটি অতিরিক্ত `AltGr` শর্টকাট যোগ করা হয়েছে: `AltGr+0` = ৹।
 - `Grave` (`` ` ``) কী পুরো ZWNJ/ZWJ জোড়ার জন্য নিবেদিত — Normal/AltGr = ZWNJ, Shift/Shift+AltGr = ZWJ।
-- যারা জাতীয় মান অনুসরণ করতে বাধ্য (সরকারি কাজ) — National (Jatiya) তাদের আদর্শ পছন্দ।
+- জাতীয় মানের মাপ অনুযায়ী টাইপ করতে চাইলে এটি উপযুক্ত।
 
 Fixed Layout ভিত্তিক বাংলা লেখার নিয়মগুলো (Modern/Old টাইপিং স্টাইল, Automatic Vowel Forming, হসন্ত/ZWNJ/ZWJ, রেফ, চন্দ্রবিন্দু ঠিক করা, নাম্বার প্যাড ইত্যাদি) জানতে আগে [Fixed Layout Features](/docs/usage/fixed-layout-features) পৃষ্ঠাটি পড়ে নিন। পূর্ণ কী-ম্যাপিং [কী-ম্যাপ](/docs/usage/national-jatiya/keymap) পৃষ্ঠায় দেওয়া আছে।
 
 **বাংলা লেখা শুরু করা:**
 
-১) OBK-র কিবোর্ড লেআউট হিসেবে National (Jatiya) সিলেক্ট করুন।
+১) OBK-র কিবোর্ড লেআউট হিসেবে National (Jatiya) নির্বাচন করুন।
 
 ২) কিবোর্ড মোড বাংলা কীবোর্ডে নিয়ে আসুন।
 
@@ -33,10 +33,10 @@ AltGr ও Shift+AltGr লেয়ারে ঋ, ৠ, ৡ, ৢ, ৣ, ঽ, ৺-�
 ![National (Jatiya) লেআউট — AltGr ও Shift+AltGr লেয়ার](images/layout-altgr.webp)
 
 <Callout type="info">
-  <strong>লক্ষ করুন:</strong> উপরের ছবিগুলো অভ্র কিবোর্ডের অফিসিয়াল লেআউট ফাইলে বসানো ছবি (Avro Keyboard
-  প্রকল্প / OmicronLab) থেকে নেওয়া হয়েছে। `Grave` কী (`` ` ``) থেকে ZWNJ, Shift+`` ` `` থেকে ZWJ,
-  AltGr+`` ` `` থেকে ZWNJ ও Shift+AltGr+`` ` `` থেকে ZWJ পাওয়া যায়। OpenBangla Keyboard-র এই লেআউটে
-  মানক লেআউটে না থাকা তিনটি AltGr শর্টকাট আছে — বিস্তারিত
+  <strong>লক্ষ করুন:</strong> উপরের ছবিগুলো Avro Keyboard-এর upstream layout data থেকে নেওয়া লেআউট ছবি
+  (Avro Keyboard প্রকল্প / OmicronLab) থেকে নেওয়া হয়েছে। `Grave` কী (`` ` ``) থেকে ZWNJ, Shift+`` ` ``
+  থেকে ZWJ, AltGr+`` ` `` থেকে ZWNJ ও Shift+AltGr+`` ` `` থেকে ZWJ পাওয়া যায়। OpenBangla Keyboard-র
+  এই লেআউটে মানক লেআউটে না থাকা একটি অতিরিক্ত AltGr শর্টকাট আছে — বিস্তারিত
   [কী-ম্যাপ](/docs/usage/national-jatiya/keymap) পৃষ্ঠায় দেখুন।
 </Callout>
 
@@ -77,4 +77,4 @@ AltGr ও Shift+AltGr লেয়ারে ঋ, ৠ, ৡ, ৢ, ৣ, ঽ, ৺-�
 
 `` `Shift+X` `` মানে `Shift` চেপে `X` কী; `` `AltGr+G` `` মানে `AltGr` চেপে `G` কী; `` `H` `` হলো হসন্ত কী।
 
-এই শব্দগুলো হুবহু টাইপ করে দেখুন, তারপর [Fixed Layout Features](/docs/usage/fixed-layout-features)-এর নিয়মগুলো মিলিয়ে নিন।
+এই শব্দগুলো ঠিকভাবে টাইপ করে পরীক্ষা করুন, তারপর [Fixed Layout Features](/docs/usage/fixed-layout-features)-এর নিয়মগুলো মিলিয়ে নিন।
