@@ -1,33 +1,30 @@
 ---
 title: GNOME
-description: GNOME Desktop-এ OpenBangla Keyboard কনফিগার করার নির্দেশনা।
+description: GNOME Desktop-এ OpenBangla Keyboard configure করার নির্দেশনা।
 ---
 
 import { Step, Steps } from "fumadocs-ui/components/steps";
 import { Callout } from "fumadocs-ui/components/callout";
 
-<Callout type="warn" title="শুরুর আগে">
-  কনফিগার করার আগে অবশ্যই আপনাকে
-  [OpenBangla-Keyboard](https://github.com/OpenBangla/OpenBangla-Keyboard) Install করে নিতে হবে।
-  Install করার পর একবার logout করে নিতে হবে, তা না করলে Settings এ OpenBangla-Keyboard এর option
-  দেখা যাবে না।
+<Callout type="warn" title="Before you start">
+  প্রথমে [OpenBangla Keyboard](https://github.com/OpenBangla/OpenBangla-Keyboard) install করুন। এরপর
+  log out করে আবার log in করুন। তা না হলে **Settings**-এ OpenBangla Keyboard দেখা যাবে না।
 </Callout>
 
 <Steps>
 
 <Step>
 
-### Settings খুলুন
+### Open Settings
 
-প্রথমে সার্চ মেনু থেকে **Settings** খুঁজে বের করে ক্লিক করতে হবে।
+search menu-তে **Settings** খুঁজে খুলুন।
 
-![সার্চ মেনুতে Settings](images/gnome-1.webp)
+![search menu-তে Settings](images/gnome-1.webp)
 
-ক্লিক করার পর এরকম একটি Screen আসবে। সেখান থেকে আমাদের `Region & Language` Tab এ ক্লিক করতে হবে।
+**Region & Language** নির্বাচন করুন।
 
 <Callout>
-  GNOME 40 বা তার পরের সংস্করণগুলোতে `Region & Language` Tab এর পরিবর্তে Settings এর `Keyboard` অংশে
-  `Input Source` পাওয়া যাবে।
+  GNOME 40 ও পরবর্তী সংস্করণে **Input Source** খুঁজতে **Settings** থেকে **Keyboard** নির্বাচন করুন।
 </Callout>
 
 ![Region & Language](images/gnome-2.webp)
@@ -36,19 +33,19 @@ import { Callout } from "fumadocs-ui/components/callout";
 
 <Step>
 
-### Input Source যোগ করুন
+### Add an input source
 
-Input Source-এ নিচে একটি প্লাস (+) button থাকবে। সেটিতে ক্লিক করলে `Add an Input Source` নামে একটি menu আসবে, যেখান থেকে আমরা **Bangla** নির্বাচন করব।
+**Input Source** তালিকার নিচে **+** button-এ click করুন। **Add an Input Source** menu থেকে **Bangla** নির্বাচন করুন।
 
-![Add an Input Source মেনুতে Bangla](images/gnome-3.webp)
+![Add an Input Source menu-তে Bangla](images/gnome-3.webp)
 
 </Step>
 
 <Step>
 
-### OpenBangla Keyboard নির্বাচন করুন
+### Select OpenBangla Keyboard
 
-**Bangla** নির্বাচন করার পরপরই অনেকগুলো option আসবে, যার মধ্য থেকে আমরা **Bengali (OpenBangla Keyboard)** নির্বাচন করব।
+তালিকা থেকে **Bengali (OpenBangla Keyboard)** নির্বাচন করুন।
 
 ![Bengali (OpenBangla Keyboard) নির্বাচন করা](images/gnome-4.webp)
 
@@ -56,4 +53,4 @@ Input Source-এ নিচে একটি প্লাস (+) button থাক�
 
 </Steps>
 
-ব্যস, হয়ে গেল। এখন আপনি আপনার মনের ইচ্ছা মত বাংলায় [টাইপ](/docs/usage) করতে পারবেন।
+এখন আপনি বাংলায় [লিখতে পারবেন](/docs/usage)।

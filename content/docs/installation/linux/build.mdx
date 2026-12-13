@@ -6,7 +6,7 @@ description: Build OpenBangla Keyboard from source on GNU/Linux.
 import { Tab, Tabs } from "fumadocs-ui/components/tabs";
 import { Step, Steps } from "fumadocs-ui/components/steps";
 
-This is a step by step build guide for OpenBangla Keyboard for linux.
+Follow these steps to build and install OpenBangla Keyboard on Linux.
 
 OpenBangla Keyboard currently has the following build dependencies:
 
@@ -16,7 +16,7 @@ OpenBangla Keyboard currently has the following build dependencies:
 - CMake
 - Qt 5
 - IBus
-- Fcitx5
+- Fcitx 5
 - Zstandard
 
 <Steps>
@@ -25,7 +25,7 @@ OpenBangla Keyboard currently has the following build dependencies:
 
 ### Install Rust
 
-Install `Rust` using [`rustup`](https://rust-lang.org/tools/install/) by following script.
+Install Rust with [`rustup`](https://rust-lang.org/tools/install/) by running the following command.
 
 ```sh
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
@@ -35,9 +35,9 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 
 <Step>
 
-### Install Dependencies
+### Install dependencies
 
-Install the rest of the dependencies for specific distribution.
+Select your distribution and install the remaining dependencies.
 
 <Tabs
   groupId="distro"
@@ -93,7 +93,7 @@ sudo xbps-install base-devel fcitx5 fcitx5-configtool git ibus-devel libfcitx5-d
 
 ### Clone the repository
 
-After installing the required dependencies, clone the repository and change directory.
+Clone the repository and switch to its directory.
 
 ```sh
 git clone --recursive https://github.com/OpenBangla/OpenBangla-Keyboard.git &&
@@ -103,9 +103,10 @@ cd OpenBangla-Keyboard
 </Step>
 
 <Step>
+
 ### Switch to the develop branch
 
-Switch to the develop branch and update submodules
+Check out the `develop` branch and update the Git submodules.
 
 ```sh
 git checkout develop &&
@@ -118,12 +119,12 @@ git submodule update
 
 ### Build the binaries
 
-In this step generate `cmake` configurations and compile using `cmake`.
+Select IBus, Fcitx 5, or both, then run the corresponding commands to configure the build with CMake.
 
 <Tabs
   groupId="custom_options"
   persist
-  items={["Both", "IBus", "Fcitx"]}
+  items={["Both", "IBus", "Fcitx 5"]}
 >
 
 <Tab value="Both">
@@ -146,7 +147,7 @@ cmake -DENABLE_IBUS=ON -DCMAKE_INSTALL_PREFIX="/usr" ..
 
 </Tab>
 
-<Tab value="Fcitx">
+<Tab value="Fcitx 5">
 
 ```sh
 mkdir build &&
@@ -157,7 +158,7 @@ cmake -DENABLE_FCITX=ON -DCMAKE_INSTALL_PREFIX="/usr" ..
 </Tab>
 </Tabs>
 
-Afterwards, build the binaries inside the `build` directory.
+Then build the binaries from the `build` directory.
 
 ```sh
 cmake --build .
@@ -166,8 +167,10 @@ cmake --build .
 </Step>
 
 <Step>
-### Install to System
-From the build directory, just use this command
+
+### Install OpenBangla Keyboard
+
+Run the following command from the `build` directory.
 
 ```sh
 sudo cmake --install .
@@ -177,9 +180,9 @@ sudo cmake --install .
 
 <Step>
 
-### Logout and Login
+### Log out and log back in
 
-The system needs an input method restart. A logout and login back would be the best option.
+Log out and log back in to restart the input method.
 
 <Callout title="Warning" type="warn">
 

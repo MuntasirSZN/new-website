@@ -1,59 +1,57 @@
 ---
 title: IBus
-description: KDE-তে IBus ব্যবহার করে OpenBangla Keyboard কনফিগার করার নির্দেশনা।
+description: KDE-তে IBus ব্যবহার করে OpenBangla Keyboard configure করার নির্দেশনা।
 ---
 
 import { Step, Steps } from "fumadocs-ui/components/steps";
 import { Callout } from "fumadocs-ui/components/callout";
 
-<Callout type="warn" title="শুরুর আগে">
-  কনফিগার করার আগে অবশ্যই আপনাকে
-  [OpenBangla-Keyboard](https://github.com/OpenBangla/OpenBangla-Keyboard) Install করে নিতে হবে।
+<Callout type="warn" title="Before you start">
+  প্রথমে [OpenBangla Keyboard](https://github.com/OpenBangla/OpenBangla-Keyboard) install করুন।
 </Callout>
 
-<Callout title="ভিডিও গাইড">
-  আপনি যদি একটি ভিডিওর মাধ্যমে প্রতিটি স্টেপ সঠিকভাবে অনুসরণ করতে চান, তাহলে Arch KDE এর ইন্সটলেশন এর
-  একটি সম্পূর্ণ ভিডিও আমাদের ইতিমধ্যেই করা আছে, যা আপনি [এখান](https://youtu.be/C8vnR1AY6sA) থেকে দেখে
-  নিতে পারেন।
+<Callout title="Video guide">
+  Arch Linux-এ KDE ব্যবহার করলে [এই video-তে](https://youtu.be/C8vnR1AY6sA) installation-এর প্রতিটি
+  ধাপ দেখতে পারেন।
 </Callout>
 
 <Steps>
 
 <Step>
 
-### IBus Preferences খুলুন
+### Open IBus Preferences
 
-Start মেনু থেকে `ibus preferences` search করে click করুন।
+**Start** menu-তে `ibus preferences` লিখে **IBus Preferences** খুলুন।
 
-![Start মেনুতে IBus Preferences](images/ibus-1.webp)
-
-</Step>
-
-<Step>
-
-### Warning ignore করুন
-
-প্রোগ্রামটি চালু হলে এরকম একটি warning দিতে পারে। আপাতত এটাকে `OK` চাপ দিয়ে ignore করুন।
-
-![IBus warning dialog](images/ibus-2.webp)
+![Start menu-তে IBus Preferences](images/ibus-1.webp)
 
 </Step>
 
 <Step>
 
-### Input Method যোগ করুন
+### Dismiss the warning
 
-এরপর এরকম একটি window আসবে। সেখানে `Input Method` tab-এ গিয়ে **Add** button-এ ক্লিক করুন।
+ছবির মতো সতর্কবার্তা এলে **OK** button-এ click করুন।
 
-![Input Method tab এবং Add button](images/ibus-3.webp)
+![IBus-এর সতর্কবার্তা](images/ibus-2.webp)
 
 </Step>
 
 <Step>
 
-### Bengali নির্বাচন করুন
+### Add an input method
 
-এই Window তে dot অংশে ক্লিক করার পর সব ভাষার লিস্ট আসবে। সেখান থেকে **Bengali** নির্বাচন করুন।
+**Input Method** tab নির্বাচন করে **Add** button-এ click করুন।
+
+![Input Method tab ও Add button](images/ibus-3.webp)
+
+</Step>
+
+<Step>
+
+### Select Bengali
+
+সব ভাষার তালিকা দেখতে তিনটি বিন্দুতে click করুন। তালিকা থেকে **Bengali** নির্বাচন করুন।
 
 ![ভাষার তালিকা](images/ibus-4.webp)
 
@@ -63,9 +61,9 @@ Start মেনু থেকে `ibus preferences` search করে click কর
 
 <Step>
 
-### OpenBangla Keyboard যোগ করুন
+### Add OpenBangla Keyboard
 
-এবার **OpenBangla Keyboard** নির্বাচন করুন এবং **Add** button চাপুন।
+**OpenBangla Keyboard** নির্বাচন করে **Add** button-এ click করুন।
 
 ![OpenBangla Keyboard নির্বাচন](images/ibus-6.webp)
 
@@ -73,9 +71,9 @@ Start মেনু থেকে `ibus preferences` search করে click কর
 
 <Step>
 
-### Shell কনফিগার ফাইলে environment variable যোগ করুন
+### Set environment variables in your shell
 
-কাজ প্রায় শেষ। এবার আপনার `Shell` এর কনফিগার ফাইলে এই তিন লাইন যোগ করে নিতে হবে। অধিকাংশ মানুষ Bash / ZSH ব্যবহার করে, তাদের জন্য যথাক্রমে `~/.bashrc` অথবা `~/.zshrc` ফাইলে এই লাইনগুলো যোগ করতে হবে।
+Bash ব্যবহার করলে `~/.bashrc` file-এ আর Zsh ব্যবহার করলে `~/.zshrc` file-এ নিচের তিনটি line যোগ করুন।
 
 ```bash title="~/.bashrc / ~/.zshrc"
 # IBus KDE
@@ -84,13 +82,10 @@ export QT_IM_MODULE=ibus
 export XMODIFIERS=@im=ibus
 ```
 
-<Callout>
-  আমাদের পক্ষে সব `shell` এর config দেওয়া সম্ভব নয়। যারা অন্য shell ব্যবহার করেন, তারা নিজ দায়িত্বে এই
-  কমান্ডের সমতুল্য কমান্ড বসিয়ে নেবেন।
-</Callout>
+<Callout>অন্য shell ব্যবহার করলে সেই shell-এর নিয়ম অনুযায়ী একই variable-গুলোর মান নির্ধারণ করুন।</Callout>
 
-<Callout title="Manjaro ব্যবহারকারী">
-  আপনি যদি Manjaro ব্যবহারকারী হন, তাহলে `manjaro-asian-input-support-ibus` প্যাকেজটি ইন্সটল করলেই `Shell` কনফিগার হয়ে যাবে:
+<Callout title="For Manjaro users">
+  Manjaro-তে `manjaro-asian-input-support-ibus` package-টি install করলে shell স্বয়ংক্রিয়ভাবে configure হয়ে যাবে।
 
 ```bash
 git clone https://aur.archlinux.org/manjaro-asian-input-support.git
@@ -105,12 +100,12 @@ pacman -U ibus-input-support-*.pkg.tar.zst
 
 <Step>
 
-### Logout করে আবার Login করুন
+### Log out and log back in
 
-একবার `logout` করে `login` করুন। এখন থেকে [OpenBangla Keyboard ব্যবহার করে টাইপ করা](/docs/usage) শুরু করতে পারবেন।
+log out করে আবার log in করুন। এখন [OpenBangla Keyboard দিয়ে লিখতে পারবেন](/docs/usage)।
 
-<Callout title="LibreOffice-এ সমস্যা হলে">
-  LibreOffice ব্যবহার করতে সমস্যা হলে এই লাইনটি `~/.bashrc` অথবা `~/.zshrc` ফাইলে যোগ করে নিন।
+<Callout title="Troubleshooting LibreOffice">
+  LibreOffice ব্যবহার করতে সমস্যা হলে এই line-টি `~/.bashrc` অথবা `~/.zshrc` file-এ যোগ করে নিন।
 
 ```bash
 export OOO_FORCE_DESKTOP="gnome" libreoffice
@@ -122,9 +117,9 @@ export OOO_FORCE_DESKTOP="gnome" libreoffice
 
 <Step>
 
-### IBus-কে default করুন (ঐচ্ছিক)
+### Set IBus as the default (optional)
 
-আপনি যদি `IBus Preferences` কে আপনার সিস্টেমে default input method হিসেবে ব্যবহার করতে চান, তাহলে নিচের লাইনগুলো `~/.config/autostart/ibus-daemon.desktop` ফাইলে যোগ করতে হবে। এতে সিস্টেম reboot দেওয়ার পরও `IBus Preferences` ব্যবহার হবে।
+**IBus Preferences**-কে default input method হিসেবে ব্যবহার করতে `~/.config/autostart/ibus-daemon.desktop` file-এ নিচের line-গুলো যোগ করুন। computer পুনরায় চালু করলেও `IBus Preferences` ব্যবহার করা হবে।
 
 ```ini title="~/.config/autostart/ibus-daemon.desktop"
 [Desktop Entry]

@@ -5,7 +5,7 @@ description: Set up OpenBangla Keyboard with IBus on Niri and Umbriel.
 
 OpenBangla Keyboard provides Bangla layouts, including Avro Phonetic. IBus connects the OpenBangla engine to applications. Both are required. This guide uses the IBus Wayland frontend, available since IBus 1.5.32.
 
-## Install IBus and OpenBangla
+## Install IBus and OpenBangla Keyboard
 
 On Fedora, install IBus, its Wayland panel, and its preferences tool.
 
@@ -13,7 +13,7 @@ On Fedora, install IBus, its Wayland panel, and its preferences tool.
 sudo dnf install ibus ibus-panel ibus-setup
 ```
 
-On other distributions, install the corresponding IBus packages, including the Wayland panel and `ibus-setup` if they are packaged separately. Then install OpenBangla for your distribution using the [Linux installation guide](/docs/installation/linux).
+On other distributions, install the corresponding IBus packages, including the Wayland panel and `ibus-setup` if they are packaged separately. Then install OpenBangla Keyboard for your distribution using the [Linux installation guide](/docs/installation/linux).
 
 ## Start IBus
 
@@ -29,7 +29,7 @@ Once IBus starts, check that it can see OpenBangla.
 ibus list-engine --name-only | grep -Fx OpenBangla
 ```
 
-The check should print `OpenBangla`. If IBus reports that it cannot connect, wait a moment and retry. If IBus lists other engines but leaves out OpenBangla, check that OpenBangla installed successfully, then log out and back in.
+The check should print `OpenBangla`. If IBus reports that it cannot connect, wait a moment and retry. If IBus lists other engines but leaves out OpenBangla, check that OpenBangla Keyboard was installed successfully, then log out and back in.
 
 ### Start automatically on Niri
 
@@ -59,7 +59,7 @@ autostart = ["ibus start --type wayland"]
 
 To use the IBus input method menu, open `ibus-setup` once IBus is running. Go to **Input Method → Add → Bengali → OpenBangla Keyboard** and keep your usual keyboard layout in the list.
 
-You can also choose an engine directly and check which one is active.
+You can also select an engine directly and check which one is active.
 
 ```sh
 ibus engine OpenBangla
@@ -123,4 +123,4 @@ For a GTK application that still receives Latin letters, try the IBus input modu
 GTK_IM_MODULE=ibus gnome-text-editor
 ```
 
-If Bangla characters appear as boxes, install a font with Bengali coverage.
+If Bangla characters appear as boxes, install a font that supports Bangla.

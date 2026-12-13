@@ -1,6 +1,6 @@
 ---
 title: COSMIC
-description: COSMIC Desktop-এ OpenBangla Keyboard-এর Fcitx version সেটআপ করার নির্দেশনা।
+description: COSMIC-এ Fcitx 5 দিয়ে OpenBangla Keyboard চালু করার নির্দেশনা।
 ---
 
 import { Step, Steps } from "fumadocs-ui/components/steps";
@@ -10,39 +10,39 @@ import { Callout } from "fumadocs-ui/components/callout";
 
 <Step>
 
-### প্যাকেজ compile করুন
+### Compile the package
 
-ভবিষ্যতে আশা করি OBK Team Fcitx version-এর প্যাকেজ প্রকাশ করবে। আপাতত নিজেই প্যাকেজ compile করে নিতে হবে। এক্ষেত্রে [এই স্ক্রিপ্ট](https://github.com/asifakonjee/openbangla-script/blob/main/fcitx5.sh) অনুযায়ী apt প্যাকেজ ম্যানেজারের জন্য সেটআপ করে compile করা যেতে পারে।
-
-</Step>
-
-<Step>
-
-### Fcitx 5 কে Startup-এ যোগ করুন
-
-OBK Fcitx প্যাকেজটি Install করে `COSMIC Settings > Applications > Startup Applications > Add app` menu-তে গেলে ছবির মত Fcitx 5 একটি option থাকবে। Fcitx 5-এর পাশে থাকা **Add** button-এ ক্লিক করুন।
-
-![Startup Applications-এ Fcitx 5 যোগ করার অপশন](images/cosmic-1.webp)
+আপাতত Fcitx 5-এর জন্য OpenBangla Keyboard নিজে compile করতে হবে। `apt` ব্যবহার করলে [এই script](https://github.com/asifakonjee/openbangla-script/blob/main/fcitx5.sh) অনুসরণ করতে পারেন।
 
 </Step>
 
 <Step>
 
-### OpenBangla Keyboard চালু করুন
+### Add Fcitx 5 to startup applications
 
-প্রথমবার Applications থেকে Fcitx 5 Configuration App নির্বাচন করলে ছবির মত একটি window খুলবে। `fcitx daemon currently not running` দেখলে **Run Daemon** ক্লিক করুন।
+package-টি install করে `COSMIC Settings > Applications > Startup Applications > Add app` খুলুন। **Fcitx 5**-এর পাশে **Add** button-এ click করুন।
 
-এরপর ডানপাশের search box-এ "OpenBangla" টাইপ করলে OpenBangla Keyboard দেখতে পাওয়া যাবে। OpenBangla Keyboard নির্বাচন করে মাঝে লাল বক্স করা বামপাশমুখি Arrow-তে ক্লিক করলে option-টি বামপাশে চলে আসবে। এবার **Apply** button-এ ক্লিক করে window বন্ধ করলে OpenBangla Keyboard চালু হবে।
-
-![Fcitx 5 Configuration উইন্ডো](images/cosmic-2.webp)
+![Startup Applications-এ Fcitx 5 যোগ করার option](images/cosmic-1.webp)
 
 </Step>
 
 <Step>
 
-### Shell কনফিগার ফাইলে environment variable যোগ করুন
+### Enable OpenBangla Keyboard
 
-আপনার `Shell` এর কনফিগার ফাইলে এই তিন লাইন যোগ করে নিতে হবে। অধিকাংশ মানুষ Bash / ZSH ব্যবহার করে, তাদের জন্য যথাক্রমে `~/.bashrc` অথবা `~/.zshrc` ফাইলে এই লাইনগুলো যোগ করতে হবে।
+**Applications** থেকে **Fcitx 5 Configuration** খুলুন। `fcitx daemon currently not running` বার্তা দেখলে **Run Daemon** button-এ click করুন।
+
+ডান পাশের search box-এ `OpenBangla` লিখুন। **OpenBangla Keyboard** নির্বাচন করে বাঁ দিকের তীরচিহ্নে click করুন। ছবিতে তীরচিহ্নটি লাল বাক্সে দেখানো হয়েছে। বাঁ পাশের তালিকায় **OpenBangla Keyboard** দেখা গেলে **Apply** button-এ click করে window-টি বন্ধ করুন।
+
+![Fcitx 5 Configuration window](images/cosmic-2.webp)
+
+</Step>
+
+<Step>
+
+### Set environment variables in your shell
+
+Bash ব্যবহার করলে `~/.bashrc` file-এ আর Zsh ব্যবহার করলে `~/.zshrc` file-এ নিচের তিনটি line যোগ করুন।
 
 ```bash title="~/.bashrc / ~/.zshrc"
 XMODIFIERS=@im=fcitx
@@ -54,29 +54,29 @@ QT_IM_MODULE=fcitx
 
 <Step>
 
-### Logout করে আবার Login করুন
+### Log out and log back in
 
-একবার `logout` করে `login` করুন অথবা Restart করুন। এখন থেকে OpenBangla Keyboard ব্যবহার করে [টাইপ](/docs/usage) করতে পারবেন।
+log out করে আবার log in করুন অথবা computer পুনরায় চালু করুন।
 
 </Step>
 
 <Step>
 
-### Layout পরিবর্তন করুন
+### Switch layouts
 
-Layout পরিবর্তন করতে ছবির মতো Fcitx Panel Applet এ ক্লিক করে OpenBangla Keyboard নির্বাচন করুন। এখন আপনি বাংলাতে টাইপ করতে পারবেন।
+**Fcitx Panel Applet**-এ click করে **OpenBangla Keyboard** নির্বাচন করুন। এবার আপনি বাংলায় [লিখতে পারবেন](/docs/usage)।
 
 ![Fcitx Panel Applet](images/cosmic-3.webp)
 
 ![OpenBangla Keyboard নির্বাচন করা](images/cosmic-4.webp)
 
-![LibreOffice-এ বাংলা টাইপিং](images/cosmic-5.webp)
+![LibreOffice-এ বাংলা লেখা](images/cosmic-5.webp)
 
 </Step>
 
 </Steps>
 
 <Callout type="warn">
-  COSMIC এর নিজস্ব Application যেমনঃ Cosmic Files, Cosmic Text, Cosmic Terminal ইত্যাদি এবং Electron
-  based কিছু অ্যাপে এখনো লেখা যাবে না। আশা করি সেগুলো COSMIC Desktop সমাধান করবে।
+  COSMIC Files, COSMIC Text, COSMIC Terminal এবং Electron-ভিত্তিক কিছু app-এ এই পদ্ধতিতে এখনো বাংলা
+  লেখা যায় না।
 </Callout>

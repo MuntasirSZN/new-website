@@ -1,15 +1,15 @@
 ---
 title: Keymap
-description: National (Jatiya) fixed layout full keymap
+description: National (Jatiya) layout-এর সম্পূর্ণ keymap।
 ---
 
-National (Jatiya) layout-এর সম্পূর্ণ keymap নিচে দেওয়া হলো। প্রতিটি কী থেকে Normal, Shift, AltGr এবং Shift+AltGr — চারটি লেয়ারে যা আসে তা দেখানো হয়েছে। `—` চিহ্ন বোঝায় সেই লেয়ারে কীটি নিষ্ক্রিয়।
+National (Jatiya) layout-এর keymap নিচে দেওয়া হলো। প্রতিটি key থেকে Normal, Shift, AltGr এবং Shift+AltGr — চারটি layer-এ যা আসে তা দেখানো হয়েছে। `—` চিহ্ন বোঝায় সেই layer-এ key-টি নিষ্ক্রিয়।
 
-টাইপ শুরু করার আগে OBK-র Layout Viewer (Toolbar-এর View button থেকে) খুলে keymap যাচাই করে নিতে পারেন।
+keymap দেখতে OpenBangla Keyboard-এর toolbar-এর **View** button-এ click করে **Layout Viewer** খুলুন।
 
-## ডিজিট সারি (Digit row)
+## Number row
 
-ডিজিট রোয় বাংলা অঙ্ক ১–৯, ০ এবং Shift-এর বিরল চিহ্নগুলো:
+সংখ্যার সারিতে সরাসরি বাংলা অঙ্ক লেখা যায়। `Shift` চেপে ধরে একই key দিয়ে বিভিন্ন চিহ্ন লিখতে পারেন।
 
 | Key | Normal | Shift | AltGr | Shift+AltGr |
 | :-- | :----- | :---- | :---- | :---------- |
@@ -26,9 +26,9 @@ National (Jatiya) layout-এর সম্পূর্ণ keymap নিচে দ
 | `-` | -      | \_    | —     | —           |
 | `=` | =      | +     | —     | —           |
 
-## উপরের অক্ষর সারি (Top letter row)
+## Top letter row
 
-QWERTY-র উপরের অক্ষর সারি:
+এই সারি শুরু হয় `Q`, `W`, `E` ও `R` দিয়ে।
 
 | Key | Normal | Shift  | AltGr | Shift+AltGr |
 | :-- | :----- | :----- | :---- | :---------- |
@@ -46,9 +46,9 @@ QWERTY-র উপরের অক্ষর সারি:
 | `]` | \]     | &#125; | —     | —           |
 | `\` | \\     | \|     | —     | —           |
 
-## হোম সারি (Home row)
+## Home row
 
-ASDF হোম সারি — কার ও স্বরবর্ণের মূল জায়গা:
+এই সারি শুরু হয় `A`, `S`, `D` ও `F` দিয়ে।
 
 | Key | Normal | Shift | AltGr | Shift+AltGr |
 | :-- | :----- | :---- | :---- | :---------- |
@@ -64,9 +64,9 @@ ASDF হোম সারি — কার ও স্বরবর্ণের ম
 | `;` | ;      | :     | —     | —           |
 | `'` | '      | "     | —     | —           |
 
-## নিচের অক্ষর সারি (Bottom letter row)
+## Bottom letter row
 
-ZXCV নিচের সারিতে যুক্তবর্ণ-গঠন ও রেফ-সংক্রান্ত চিহ্ন:
+এই সারি শুরু হয় `Z`, `X`, `C` ও `V` দিয়ে।
 
 | Key | Normal | Shift | AltGr | Shift+AltGr |
 | :-- | :----- | :---- | :---- | :---------- |
@@ -81,27 +81,27 @@ ZXCV নিচের সারিতে যুক্তবর্ণ-গঠন �
 | `.` | .      | >     | —     | —           |
 | `/` | /      | ?     | —     | —           |
 
-## Grave কী
+## Grave key
 
-`` ` `` কী (Esc-র নিচে) — ZWNJ/ZWJ ও বাড়তি চিহ্ন:
+`Esc`-এর নিচের backtick (`` ` ``) key দিয়ে layer অনুযায়ী নিচের চিহ্নগুলো লেখা যায়।
 
 | Key     | Normal | Shift | AltGr | Shift+AltGr |
 | :------ | :----- | :---- | :---- | :---------- |
 | `` ` `` | ZWNJ   | ZWJ   | ZWNJ  | ZWJ         |
 
-## বিশেষ কী
+## Special keys
 
-**ZWNJ/ZWJ:** দুটি পরপর হসন্ত টাইপ করলে Fixed Engine দ্বিতীয় হসন্তকে ZWNJ বানিয়ে দেয়। তাই `উদ্‌দীন` লিখতে:
+পরপর দুবার হসন্ত চাপলে OpenBangla Keyboard দ্বিতীয় হসন্তের জায়গায় ZWNJ বসায়। `উদ্‌দীন` লিখতে নিচের ক্রমে key চাপুন।
 
 `AltGr+S` + `L` + `G` + `G` + `L` + `Shift+D` + `B`
 
-ক্রমানুসারে: উ → দ → হসন্ত → হসন্ত (দ্বিতীয়টি ZWNJ হয়ে যায়) → দ → ী → ন। তাই `দ্‌দ`-এ যুক্তবর্ণ না করে `দ` আর `দ` আলাদা থাকে।
+এতে প্রথম দ-এর হসন্ত দেখা যায় এবং দুটি দ আলাদা থাকে।
 
-**Grave কী (`` ` ``):** Normal/AltGr = ZWNJ, Shift/Shift+AltGr = ZWJ।
+**Grave key (`` ` ``):** Normal/AltGr = ZWNJ, Shift/Shift+AltGr = ZWJ।
 
-## নাম্বার প্যাড (NumPad)
+## Number pad
 
-নাম্বার প্যাডের প্রতিটি কী থেকে যা আসে (`Bengali in NumberPad` চালু থাকলে বাংলা অঙ্ক):
+number pad-এর প্রতিটি key থেকে যা আসে (`Bengali in NumberPad` চালু থাকলে বাংলা অঙ্ক):
 
 | Key           | Output |
 | :------------ | :----- |
@@ -122,11 +122,11 @@ ZXCV নিচের সারিতে যুক্তবর্ণ-গঠন �
 | `NumDecimal`  | .      |
 
 <Callout type="tip">
-  <strong>পরামর্শ:</strong> নাম্বার প্যাড থেকে বাংলা অঙ্ক পেতে `Settings` → `Fixed Layout` → `Bengali in
-  NumberPad` চালু রাখুন (ডিফল্টে চালু থাকে)।
+  <strong>পরামর্শ:</strong> number pad থেকে বাংলা অঙ্ক পেতে `Settings` → `Fixed Layout` → `Bengali in
+  NumberPad` চালু রাখুন (শুরু থেকেই চালু থাকে)।
 </Callout>
 
 <Callout type="info">
-  <strong>লক্ষ করুন:</strong> OpenBangla Keyboard-র National (Jatiya) Layout-এ Avro Keyboard-এর
-  অফিসিয়াল জাতীয় লেআউটে না থাকা একটি অতিরিক্ত AltGr শর্টকাট যোগ করা হয়েছে: AltGr+0 = ৹।
+  <strong>লক্ষ করুন:</strong> OpenBangla Keyboard-এর National (Jatiya) layout-এ Avro Keyboard-এর
+  official জাতীয় layout-এ না থাকা একটি অতিরিক্ত AltGr shortcut যোগ করা হয়েছে: AltGr+0 = ৹।
 </Callout>

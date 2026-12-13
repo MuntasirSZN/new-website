@@ -1,49 +1,42 @@
 ---
 title: Introduction
-description: Probhat fixed layout introduction
+description: Probhat layout-এ বাংলা লেখার নিয়ম ও উদাহরণ।
 ---
 
-Probhat (প্রভাত) হলো Ekushey প্রকল্পে তৈরি একটি fixed-layout Bangla layout। OpenBangla Keyboard Avro Keyboard-এর layout format থেকে এই layout support ব্যবহার করে।
+Probhat (প্রভাত) হলো Ekushey প্রকল্পে তৈরি একটি fixed layout। OpenBangla Keyboard-এ এই layout-টি Avro Keyboard থেকে নেওয়া হয়েছে।
 
-**এই লেআউটের বৈশিষ্ট্য**
+## Layout features
 
-- Ekushey প্রকল্পে তৈরি fixed layout হিসেবে Avro Keyboard এবং OpenBangla Keyboard-এ ব্যবহৃত হয়।
-- কার ও পূর্ণ স্বরবর্ণ Normal/Shift লেয়ারে; শ/ষ/স-এর বণ্টন অন্য লেআউট থেকে ভিন্ন (`S` = স, `Shift+S` = ষ)।
-- AltGr/Shift+AltGr লেয়ারে ঌ, ৠ, ৡ, ৢ, ৣ, ঽ, ৗ, ৸, ৹-সহ বিরল বর্ণ/চিহ্ন।
-- `Grave` কী-তে Normal = ZWJ, Shift = `~` — Avro Easy-তে Normal = ZWNJ, Shift = ZWJ; Probhat-এ Normal = ZWJ, Shift = `~`।
-- Shift লেয়ারের ডিজিট রোতে `@`, `#`, `%`, `^`-এর মতো কিছু ASCII চিহ্ন অপরিবর্তিত রাখা হয়েছে।
-- Grave কী-এর ক্ষেত্রে Avro Easy থেকে ভিন্ন আচরণ ব্যবহার করতে চাইলে Probhat আলাদা choice।
+- কার ও পূর্ণ স্বরবর্ণ Normal/Shift layer-এ; শ/ষ/স-এর বণ্টন অন্য layout থেকে ভিন্ন (`S` = স, `Shift+S` = ষ)।
+- AltGr/Shift+AltGr layer-এ ঌ, ৠ, ৡ, ৢ, ৣ, ঽ, ৗ, ৸, ৹-সহ বিরল বর্ণ/চিহ্ন।
+- backtick (`` ` ``) চাপলে ZWJ আর `Shift` ধরে backtick চাপলে `~` পাওয়া যায়।
+- Shift layer-এর সংখ্যার সারিতে `@`, `#`, `%`, `^`-এর মতো কিছু ASCII চিহ্ন অপরিবর্তিত রাখা হয়েছে।
 
-Fixed Layout ভিত্তিক বাংলা লেখার নিয়মগুলো (Modern/Old টাইপিং স্টাইল, Automatic Vowel Forming, হসন্ত/ZWNJ/ZWJ, রেফ, চন্দ্রবিন্দু ঠিক করা, নাম্বার প্যাড ইত্যাদি) জানতে আগে [Fixed Layout Features](/docs/usage/fixed-layout-features) পৃষ্ঠাটি পড়ে নিন। সম্পূর্ণ keymap [Keymap](/docs/usage/probhat/keymap) পৃষ্ঠায় দেওয়া আছে।
+কার, রেফ ও যুক্তবর্ণ লেখার নিয়ম জানতে [Fixed Layout Features](/docs/usage/fixed-layout-features) দেখুন। কোন key দিয়ে কী লেখা যায় তা [Keymap](/docs/usage/probhat/keymap) পৃষ্ঠায় পাবেন।
 
-**বাংলা লেখা শুরু করা:**
+## Start typing in Bangla
 
-১) OBK-র layout হিসেবে Probhat নির্বাচন করুন।
+১) OpenBangla Keyboard-এর layout হিসেবে Probhat নির্বাচন করুন।
 
-২) ইনপুট মোড বাংলা layout-এ নিয়ে আসুন।
+২) বাংলা input mode চালু করুন।
 
-৩) নিচের লেআউট ছবি অনুযায়ী কী চেপে বাংলা লিখতে থাকুন।
+৩) নিচের ছবি দেখে বাংলা লিখুন।
 
 <br />
 
-![Probhat লেআউট — Normal ও Shift লেয়ার](images/layout.webp)
+![Probhat layout — Normal ও Shift layer](images/layout.webp)
 
-AltGr ও Shift+AltGr লেয়ারে ঌ, ৠ, ৡ, ৢ, ৣ, ঽ, ৗ, ৸, ৹-এর মতো বাড়তি বর্ণ ও চিহ্ন রাখা হয়েছে:
+AltGr ও Shift+AltGr layer-এ ঌ, ৠ, ৡ, ৢ, ৣ, ঽ, ৗ, ৸, ৹-এর মতো বাড়তি বর্ণ ও চিহ্ন রাখা হয়েছে:
 
-![Probhat লেআউট — AltGr ও Shift+AltGr লেয়ার](images/layout-altgr.webp)
+![Probhat layout — AltGr ও Shift+AltGr layer](images/layout-altgr.webp)
 
-<Callout type="info">
-  <strong>লক্ষ করুন:</strong> উপরের ছবিগুলো Avro Keyboard-এর upstream layout data থেকে নেওয়া লেআউট ছবি
-  (Avro Keyboard প্রকল্প / OmicronLab) থেকে নেওয়া হয়েছে। Probhat-এ `Grave` কী (`` ` ``) Normal অবস্থায়
-  ZWJ দেয়, আর Shift+`` ` `` থেকে `~` (টিলডা) পাওয়া যায়। এছাড়া Shift লেয়ারের ডিজিট রোতে `@`, `#`,
-  `%`, `^`-এর মতো কিছু ASCII চিহ্ন অপরিবর্তিত রাখা হয়েছে।
-</Callout>
+<Callout type="info">ছবির উৎস OmicronLab-এর Avro Keyboard প্রকল্প।</Callout>
 
-## উদাহরণ
+## Examples
 
-নিচে কিছু সাধারণ বাংলা শব্দ টাইপ করার ধাপ দেখানো হলো। Modern টাইপিং স্টাইলে (কার ক-এর পরে; হসন্ত `H`) টাইপ করলে যে ধাপগুলো আসে সেটাই দেখানো হয়েছে:
+নিচের উদাহরণগুলোতে Modern পদ্ধতিতে ব্যঞ্জনবর্ণের পরে কার লেখা হয়েছে (হসন্ত `H`)।
 
-| বাংলা    | কী ধাপ                                                          |
+| Bangla   | Key sequence                                                    |
 | :------- | :-------------------------------------------------------------- |
 | আমার     | `V` + `M` + `A` + `R`                                           |
 | আজ       | `V` + `J`                                                       |
@@ -74,6 +67,6 @@ AltGr ও Shift+AltGr লেয়ারে ঌ, ৠ, ৡ, ৢ, ৣ, ঽ, ৗ, �
 | রাত      | `R` + `A` + `F`                                                 |
 | সব       | `S` + `B`                                                       |
 
-`` `Shift+X` `` মানে `Shift` চেপে `X` কী; `` `AltGr+G` `` মানে `AltGr` চেপে `G` কী; `` `H` `` হলো হসন্ত কী।
+`Shift+X` মানে `Shift` চেপে ধরে `X` চাপুন। আলাদাভাবে দেখানো key-গুলো একটির পর একটি চাপুন।
 
-এই শব্দগুলো ঠিকভাবে টাইপ করে পরীক্ষা করুন, তারপর [Fixed Layout Features](/docs/usage/fixed-layout-features)-এর নিয়মগুলো মিলিয়ে নিন।
+অনুশীলনের সময় [Fixed Layout Features](/docs/usage/fixed-layout-features) পৃষ্ঠার নিয়মগুলো মিলিয়ে নিন।

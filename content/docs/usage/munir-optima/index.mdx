@@ -1,49 +1,44 @@
 ---
 title: Introduction
-description: Munir Optima fixed layout introduction
+description: Munir Optima layout-এ বাংলা লেখার নিয়ম ও উদাহরণ।
 ---
 
-Munir Optima (মুনির অপটিমা) Munir Optima layout-এর Unicode রূপ। OpenBangla Keyboard Avro Keyboard-এর layout format থেকে এই layout support ব্যবহার করে।
+OpenBangla Keyboard-এ Munir Optima layout-এর Unicode সংস্করণটি Avro Keyboard থেকে নেওয়া হয়েছে।
 
-**এই লেআউটের বৈশিষ্ট্য**
+## Layout features
 
-- Munir Optima layout-এর Unicode রূপ হিসেবে Avro Keyboard এবং OpenBangla Keyboard-এ ব্যবহৃত।
-- পূর্ণ স্বরবর্ণ ছড়ানো অবস্থায়: `Z` = আ/ঊ, `J` Shift = ঈ, `;` Shift = উ, `'` Shift = ঋ; কার `Q`, `L`, `H`, `G` কী-তে।
-- ডিজিট রো সাধারণ লেআউট থেকে আলাদা: Normal-এ `1` = `_`, `2` = ই, `3` = ও; বাংলা ডিজিট Shift-এ, আর ৱ ৲ ৴–৶ ৷ ৸ ৺ ৹ AltGr-এ।
-- AltGr লেয়ারে বিরল বর্ণ: ৗ (`W`), ৄ ় ৠ ৡ ৢ ৣ ঌ (Home রো), ॥ (`/`) ও ৰ (Grave)।
-- `Grave` কী (`` ` ``): Normal = `৳`, Shift = ZWJ, AltGr = `ৰ`।
-- Shift+AltGr লেয়ারে কিছুই নেই; সব বাড়তি চিহ্ন AltGr লেয়ারেই রাখা হয়েছে।
-- `Shift+E` থেকে Unicode PUA code point <code>U+F0B4</code> আসে — এটি সাধারণ বাংলা বর্ণ নয় এবং অনেক ফন্টে দেখাবে না।
+- `Z` চাপলে আ আর `Shift+Z` চাপলে ঊ লেখা যায়। ঈ, উ ও ঋ লিখতে যথাক্রমে `Shift+J`, `Shift+;` ও `Shift+'` চাপুন। `Q`, `L`, `H` ও `G` দিয়ে কার লেখা যায়।
+- সংখ্যার সারি সাধারণ layout থেকে আলাদা: Normal-এ `1` = `_`, `2` = ই, `3` = ও; বাংলা অঙ্ক Shift-এ, আর ৱ ৲ ৴–৶ ৷ ৸ ৺ ৹ AltGr-এ।
+- AltGr layer-এ বিরল বর্ণ: ৗ (`W`), ৄ ় ৠ ৡ ৢ ৣ ঌ (home row), ॥ (`/`) ও ৰ (Grave)।
+- `Grave` key (`` ` ``): Normal = `৳`, Shift = ZWJ, AltGr = `ৰ`।
+- Shift+AltGr layer-এ কিছুই নেই; সব বাড়তি চিহ্ন AltGr layer-এই রাখা হয়েছে।
+- `Shift+E` চাপলে Unicode-এর ব্যক্তিগত ব্যবহারের জন্য সংরক্ষিত অংশের (Private Use Area) `U+F0B4` চিহ্নটি আসে। অনেক font-এ এই চিহ্নটি দেখা যায় না।
 
-Fixed Layout ভিত্তিক বাংলা লেখার নিয়মগুলো (Modern/Old টাইপিং স্টাইল, Automatic Vowel Forming, হসন্ত/ZWNJ/ZWJ, রেফ, চন্দ্রবিন্দু ঠিক করা, নাম্বার প্যাড ইত্যাদি) জানতে আগে [Fixed Layout Features](/docs/usage/fixed-layout-features) পৃষ্ঠাটি পড়ে নিন। সম্পূর্ণ keymap [Keymap](/docs/usage/munir-optima/keymap) পৃষ্ঠায় দেওয়া আছে।
+কার, রেফ ও যুক্তবর্ণ লেখার নিয়ম জানতে [Fixed Layout Features](/docs/usage/fixed-layout-features) দেখুন। কোন key দিয়ে কী লেখা যায় তা [Keymap](/docs/usage/munir-optima/keymap) পৃষ্ঠায় পাবেন।
 
-**বাংলা লেখা শুরু করা:**
+## Start typing in Bangla
 
-১) OBK-র layout হিসেবে Munir Optima নির্বাচন করুন।
+১) OpenBangla Keyboard-এর layout হিসেবে Munir Optima নির্বাচন করুন।
 
-২) ইনপুট মোড বাংলা layout-এ নিয়ে আসুন।
+২) বাংলা input mode চালু করুন।
 
-৩) নিচের লেআউট ছবি অনুযায়ী কী চেপে বাংলা লিখতে থাকুন।
+৩) নিচের ছবি দেখে বাংলা লিখুন।
 
 <br />
 
-![Munir Optima লেআউট — Normal ও Shift লেয়ার](images/layout.webp)
+![Munir Optima layout — Normal ও Shift layer](images/layout.webp)
 
-AltGr লেয়ারে ৲, ৴–৹, ৺-এর মতো বিরল বাংলা সংখ্যামূলক অক্ষরসহ বাড়তি বর্ণ রাখা হয়েছে (Shift+AltGr লেয়ারে কিছু নেই):
+AltGr layer-এ ৲, ৴–৹, ৺-এর মতো বিরল বাংলা সংখ্যামূলক অক্ষরসহ বাড়তি বর্ণ রাখা হয়েছে (Shift+AltGr layer-এ কিছু নেই):
 
-![Munir Optima লেআউট — AltGr লেয়ার](images/layout-altgr.webp)
+![Munir Optima layout — AltGr layer](images/layout-altgr.webp)
 
-<Callout type="info">
-  <strong>লক্ষ করুন:</strong> উপরের ছবিগুলো Avro Keyboard-এর upstream layout data থেকে নেওয়া লেআউট ছবি
-  (Avro Keyboard প্রকল্প / OmicronLab) থেকে নেওয়া হয়েছে। `Grave` কী (`` ` ``) থেকে `৳`, Shift+`` ` ``
-  থেকে ZWJ ও AltGr+`` ` `` থেকে `ৰ` পাওয়া যায়।
-</Callout>
+<Callout type="info">ছবির উৎস OmicronLab-এর Avro Keyboard প্রকল্প।</Callout>
 
-## উদাহরণ
+## Examples
 
-নিচে কিছু সাধারণ বাংলা শব্দ টাইপ করার ধাপ দেখানো হলো। Modern টাইপিং স্টাইলে (কার ক-এর পরে; হসন্ত `H`) টাইপ করলে যে ধাপগুলো আসে সেটাই দেখানো হয়েছে:
+নিচের উদাহরণগুলোতে Modern পদ্ধতিতে ব্যঞ্জনবর্ণের পরে কার লেখা হয়েছে (হসন্ত `H`)।
 
-| বাংলা    | কী ধাপ                                                    |
+| Bangla   | Key sequence                                              |
 | :------- | :-------------------------------------------------------- |
 | আমার     | `Z` + `P` + `H` + `K`                                     |
 | আজ       | `Z` + `M`                                                 |
@@ -74,6 +69,6 @@ AltGr লেয়ারে ৲, ৴–৹, ৺-এর মতো বিরল �
 | রাত      | `K` + `H` + `J`                                           |
 | সব       | `D` + `;`                                                 |
 
-`` `Shift+X` `` মানে `Shift` চেপে `X` কী; `` `AltGr+G` `` মানে `AltGr` চেপে `G` কী; `` `H` `` হলো হসন্ত কী।
+`Shift+X` মানে `Shift` চেপে ধরে `X` চাপুন। আলাদাভাবে দেখানো key-গুলো একটির পর একটি চাপুন।
 
-এই শব্দগুলো ঠিকভাবে টাইপ করে পরীক্ষা করুন, তারপর [Fixed Layout Features](/docs/usage/fixed-layout-features)-এর নিয়মগুলো মিলিয়ে নিন।
+অনুশীলনের সময় [Fixed Layout Features](/docs/usage/fixed-layout-features) পৃষ্ঠার নিয়মগুলো মিলিয়ে নিন।
