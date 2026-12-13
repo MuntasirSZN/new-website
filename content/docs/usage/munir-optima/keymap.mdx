@@ -3,13 +3,13 @@ title: Keymap
 description: Munir Optima layout-এর সম্পূর্ণ keymap।
 ---
 
-Munir Optima layout-এর keymap নিচে দেওয়া হলো। প্রতিটি key থেকে Normal, Shift, AltGr এবং Shift+AltGr — চারটি layer-এ যা আসে তা দেখানো হয়েছে। `—` চিহ্ন বোঝায় সেই layer-এ key-টি নিষ্ক্রিয়।
+প্রতিটি সারিতে একটি key-এর পাশে চারটি layer-এর ফল দেখানো হয়েছে। `—` মানে ওই layer-এ key-টি নিষ্ক্রিয়।
 
-keymap দেখতে OpenBangla Keyboard-এর toolbar-এর **View** button-এ click করে **Layout Viewer** খুলুন।
+**Layout Viewer** খুলতে OpenBangla Keyboard-এর toolbar-এ **View** button-এ click করুন।
 
 ## Number row
 
-এই layout-এ বাংলা অঙ্ক Shift-এ, বিরল চিহ্ন AltGr-এ:
+বাংলা অঙ্ক লিখতে `Shift` ধরে সংখ্যার সারির key চাপুন। `Shift` ছাড়া `1`, `2` ও `3` চাপলে যথাক্রমে `_`, `ই` ও `ও` লেখা যায়। `AltGr` ধরে এই সারি থেকে ৲, ৴, ৵, ৶, ৷, ৸, ৹ ও ৺ লেখা যায়।
 
 | Key | Normal | Shift | AltGr | Shift+AltGr |
 | :-- | :----- | :---- | :---- | :---------- |
@@ -28,8 +28,6 @@ keymap দেখতে OpenBangla Keyboard-এর toolbar-এর **View** button
 
 ## Top letter row
 
-এই সারি শুরু হয় `Q`, `W`, `E` ও `R` দিয়ে।
-
 | Key | Normal | Shift  | AltGr | Shift+AltGr |
 | :-- | :----- | :----- | :---- | :---------- |
 | `Q` | ু       | ূ       | —     | —           |
@@ -46,9 +44,12 @@ keymap দেখতে OpenBangla Keyboard-এর toolbar-এর **View** button
 | `]` | -      | %      | —     | —           |
 | `\` | ZWNJ   | @      | —     | —           |
 
-## Home row
+<Callout type="warn">
+  `Shift+E` চাপলে Symbol font-এর Private Use Area (PUA) চিহ্ন `U+F0B4` আসে। কিছু font বা app-এ এর
+  জায়গায় খালি ঘর দেখা যেতে পারে।
+</Callout>
 
-এই সারি শুরু হয় `A`, `S`, `D` ও `F` দিয়ে।
+## Home row
 
 | Key | Normal | Shift | AltGr | Shift+AltGr |
 | :-- | :----- | :---- | :---- | :---------- |
@@ -66,8 +67,6 @@ keymap দেখতে OpenBangla Keyboard-এর toolbar-এর **View** button
 
 ## Bottom letter row
 
-এই সারি শুরু হয় `Z`, `X`, `C` ও `V` দিয়ে।
-
 | Key | Normal | Shift | AltGr | Shift+AltGr |
 | :-- | :----- | :---- | :---- | :---------- |
 | `Z` | আ      | ঊ     | —     | —           |
@@ -83,7 +82,7 @@ keymap দেখতে OpenBangla Keyboard-এর toolbar-এর **View** button
 
 ## Grave key
 
-`Esc`-এর নিচের backtick (`` ` ``) key দিয়ে layer অনুযায়ী নিচের চিহ্নগুলো লেখা যায়।
+`Esc`-এর নিচে backtick (`` ` ``) key-টি পাবেন।
 
 | Key     | Normal | Shift | AltGr | Shift+AltGr |
 | :------ | :----- | :---- | :---- | :---------- |
@@ -97,11 +96,9 @@ keymap দেখতে OpenBangla Keyboard-এর toolbar-এর **View** button
 
 এতে প্রথম দ-এর হসন্ত দেখা যায় এবং দুটি দ আলাদা থাকে।
 
-**Grave key (`` ` ``):** Normal = `৳`, Shift = ZWJ, AltGr = `ৰ`।
-
 ## Number pad
 
-number pad-এর প্রতিটি key থেকে যা আসে (`Bengali in NumberPad` চালু থাকলে বাংলা অঙ্ক):
+বাংলা অঙ্ক লিখতে **Settings** → **Fixed Layout** → **Bengali in NumberPad** চালু রাখুন। শুরু থেকেই এটি চালু থাকে।
 
 | Key           | Output |
 | :------------ | :----- |
@@ -120,20 +117,3 @@ number pad-এর প্রতিটি key থেকে যা আসে (`Beng
 | `NumMultiply` | \*     |
 | `NumDivide`   | /      |
 | `NumDecimal`  | .      |
-
-<Callout type="tip">
-  <strong>পরামর্শ:</strong> number pad থেকে বাংলা অঙ্ক পেতে `Settings` → `Fixed Layout` → `Bengali in
-  NumberPad` চালু রাখুন (শুরু থেকেই চালু থাকে)।
-</Callout>
-
-<Callout type="warn">
-  <strong>সতর্কতা:</strong> Munir Optima-তে Shift+E থেকে U+F0B4 আসে — এটি কোনো বাংলা বর্ণ নয়, বরং
-  Symbol font-এর একটি PUA (Private Use Area) অক্ষর। কিছু font বা app-এ এটি খালি ঘর হিসেবে দেখা যেতে
-  পারে।
-</Callout>
-
-<Callout type="info">
-  <strong>লক্ষ করুন:</strong> Munir Optima-র সংখ্যার সারি সাধারণ রীতি অনুসরণ করে না — Normal অবস্থায় 1
-  থেকে `_`, 2 থেকে `ই`, 3 থেকে `ও` আসে, আর AltGr-এ ৲, ৴, ৵, ৶, ৷, ৸, ৹, ৺-এর মতো বিরল বাংলা সংখ্যামূলক
-  অক্ষর পাওয়া যায়।
-</Callout>
