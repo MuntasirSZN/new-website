@@ -1,0 +1,42 @@
+---
+title: Linux
+description: Linux থেকে OpenBangla Keyboard uninstall করার নিয়ম।
+---
+
+import { Tab, Tabs } from "fumadocs-ui/components/tabs";
+
+## Installed from a package
+
+Terminal খুলে আপনার distribution-এর জন্য নিচের command চালান। Manjaro ব্যবহার করলে **Arch Linux** নির্বাচন করুন।
+
+<Tabs groupId="distro" persist items={["Ubuntu / Debian", "Fedora", "Arch Linux"]}>
+<Tab value="Ubuntu / Debian">
+
+```sh
+sudo apt remove openbangla-keyboard
+```
+
+</Tab>
+<Tab value="Fedora">
+
+```sh
+sudo dnf remove openbangla-keyboard
+```
+
+</Tab>
+<Tab value="Arch Linux">
+
+```sh
+sudo pacman -R openbangla-keyboard
+```
+
+</Tab>
+</Tabs>
+
+## Built from source
+
+OpenBangla Keyboard compile করার সময় যে `build` folder তৈরি করেছিলেন, সেখানে terminal খুলে নিচের command চালান।
+
+```sh
+sudo make uninstall
+```
