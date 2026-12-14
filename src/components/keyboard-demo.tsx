@@ -37,8 +37,8 @@ export function KeyboardDemo() {
         ref={video}
         aria-label="OpenBangla Keyboard typing demo"
         className="aspect-video w-full"
-        width={1280}
-        height={720}
+        width={1920}
+        height={1080}
         muted
         loop
         playsInline
@@ -47,7 +47,8 @@ export function KeyboardDemo() {
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
       >
-        <source src={`${demo}.webm`} type="video/webm" />
+        <source src={`${demo}-av1-1080p60.webm`} type='video/webm; codecs="av01.0.09M.08"' />
+        <source src={`${demo}-vp9-1080p60.webm`} type='video/webm; codecs="vp9"' />
       </video>
       <button
         type="button"

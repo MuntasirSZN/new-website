@@ -5,7 +5,8 @@ export const dynamic = "force-static";
 export const dynamicParams = false;
 
 const media = new Map([
-  ["openbangla-keyboard.webm", "video/webm"],
+  ["openbangla-keyboard-av1-1080p60.webm", "video/webm"],
+  ["openbangla-keyboard-vp9-1080p60.webm", "video/webm"],
   ["openbangla-keyboard.webp", "image/webp"],
 ]);
 
