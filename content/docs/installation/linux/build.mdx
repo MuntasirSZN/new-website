@@ -47,7 +47,7 @@ Select your distribution and install the remaining dependencies.
 <Tab value="Ubuntu / Debian">
 
 ```sh
-sudo apt install build-essential fcitx5 git libibus-1.0-dev libfcitx5core-dev libqt5svg5-dev libzstd-dev qtbase5-dev qtbase5-dev-tools
+sudo apt install build-essential cmake fcitx5 git libibus-1.0-dev libfcitx5core-dev libqt5svg5-dev libzstd-dev qtbase5-dev qtbase5-dev-tools
 ```
 
 </Tab>
@@ -106,11 +106,11 @@ cd OpenBangla-Keyboard
 
 ### Switch to the develop branch
 
-Check out the `develop` branch and update the Git submodules.
+Check out the `develop` branch and update all Git submodules, including nested ones.
 
 ```sh
 git checkout develop &&
-git submodule update
+git submodule update --init --recursive
 ```
 
 </Step>
