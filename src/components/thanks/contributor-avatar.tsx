@@ -5,7 +5,6 @@ import { useState } from "react";
 
 function initials(name: string) {
   return name
-    .replace(/\[bot\]/i, "")
     .split(/\s+/)
     .filter(Boolean)
     .slice(0, 2)

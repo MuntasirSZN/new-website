@@ -40,11 +40,6 @@ export function ContributorRow({
           ) : (
             <span className="text-fd-card-foreground">{name}</span>
           )}
-          {name.endsWith("[bot]") && (
-            <span className="border-fd-border text-fd-muted-foreground rounded border px-1.5 py-0.5 text-[10px] tracking-wide uppercase">
-              bot
-            </span>
-          )}
         </span>
       </td>
       <td className="text-fd-foreground px-3 py-2.5 text-right font-medium tabular-nums sm:px-4">

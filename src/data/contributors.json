@@ -1,18 +1,24 @@
 {
-  "updatedAt": "2026-11-08",
+  "updatedAt": "2026-12-14",
   "repositories": 19,
   "contributors": [
     {
       "name": "Muhammad Mominul Huque",
-      "commits": 888,
+      "commits": 902,
       "login": "mominul",
       "avatar": "https://avatars.githubusercontent.com/u/9459891?v=4&s=48"
     },
     {
       "name": "Reshad Ahammed Ayon",
-      "commits": 159,
-      "login": "anon67676767",
+      "commits": 194,
+      "login": "rxvncc",
       "avatar": "https://avatars.githubusercontent.com/u/194940757?v=4&s=48"
+    },
+    {
+      "name": "Muntasir Mahmud",
+      "commits": 45,
+      "login": "MuntasirSZN",
+      "avatar": "https://avatars.githubusercontent.com/u/161931072?v=4&s=48"
     },
     {
       "name": "Sammay Sarkar",
@@ -27,38 +33,26 @@
       "avatar": "https://avatars.githubusercontent.com/u/4653623?v=4&s=48"
     },
     {
-      "name": "Gulshan",
+      "name": "Gulshanur Rahman",
       "commits": 20,
       "login": "gulshan",
       "avatar": "https://avatars.githubusercontent.com/u/751732?v=4&s=48"
+    },
+    {
+      "name": "Mahmud Nabil",
+      "commits": 13,
+      "login": "NabilSnigdho",
+      "avatar": "https://avatars.githubusercontent.com/u/44827701?v=4&s=48"
     },
     {
       "name": "larina3315",
       "commits": 12
     },
     {
-      "name": "Mahmud Nabil",
-      "commits": 12,
-      "login": "NabilSnigdho",
-      "avatar": "https://avatars.githubusercontent.com/u/44827701?v=4&s=48"
-    },
-    {
       "name": "Ahmad Hasan Mubashshir",
       "commits": 11,
       "login": "ahmubashshir",
       "avatar": "https://avatars.githubusercontent.com/u/24864366?v=4&s=48"
-    },
-    {
-      "name": "Muntasir Mahmud",
-      "commits": 7,
-      "login": "MuntasirSZN",
-      "avatar": "https://avatars.githubusercontent.com/u/161931072?v=4&s=48"
-    },
-    {
-      "name": "imgbot[bot]",
-      "commits": 4,
-      "login": "ImgBotApp",
-      "avatar": "https://avatars.githubusercontent.com/u/31427850?v=4&s=48"
     },
     {
       "name": "Abu Huraira",
@@ -73,10 +67,10 @@
       "avatar": "https://avatars.githubusercontent.com/u/30733693?v=4&s=48"
     },
     {
-      "name": "JonyBepary",
+      "name": "Abdul Hakim Shifat",
       "commits": 2,
-      "login": "JonyBepary",
-      "avatar": "https://avatars.githubusercontent.com/u/12129117?v=4&s=48"
+      "login": "hakimshifat",
+      "avatar": "https://avatars.githubusercontent.com/u/140679982?v=4&s=48"
     },
     {
       "name": "Md. Fahim Bin Amin",
@@ -85,16 +79,22 @@
       "avatar": "https://avatars.githubusercontent.com/u/64195132?v=4&s=48"
     },
     {
+      "name": "Sohel Ahmed Jony",
+      "commits": 2,
+      "login": "JonyBepary",
+      "avatar": "https://avatars.githubusercontent.com/u/12129117?v=4&s=48"
+    },
+    {
+      "name": "Arpan Biswas",
+      "commits": 1,
+      "login": "Battery9",
+      "avatar": "https://avatars.githubusercontent.com/u/32532520?v=4&s=48"
+    },
+    {
       "name": "Atik Hasan",
       "commits": 1,
       "login": "atik65",
       "avatar": "https://avatars.githubusercontent.com/u/70690256?v=4&s=48"
-    },
-    {
-      "name": "Battery9",
-      "commits": 1,
-      "login": "Battery9",
-      "avatar": "https://avatars.githubusercontent.com/u/32532520?v=4&s=48"
     },
     {
       "name": "Chandradeep Dey",
@@ -107,12 +107,6 @@
       "avatar": "https://avatars.githubusercontent.com/u/28698119?v=4&s=48"
     },
     {
-      "name": "Fake ID",
-      "commits": 1,
-      "login": "fakeid30",
-      "avatar": "https://avatars.githubusercontent.com/u/26362832?v=4&s=48"
-    },
-    {
       "name": "Ilham Daiee Muntahi",
       "commits": 1,
       "login": "ilham-daiee-muntahi",
@@ -123,6 +117,24 @@
       "commits": 1,
       "login": "natrys",
       "avatar": "https://avatars.githubusercontent.com/u/32647404?v=4&s=48"
+    },
+    {
+      "name": "Junayeed (Nirjhor) Ahnaf",
+      "commits": 1,
+      "login": "fakeid30",
+      "avatar": "https://avatars.githubusercontent.com/u/26362832?v=4&s=48"
+    },
+    {
+      "name": "Md Shahriyar Alam",
+      "commits": 1,
+      "login": "shahriyardx",
+      "avatar": "https://avatars.githubusercontent.com/u/40076722?v=4&s=48"
+    },
+    {
+      "name": "Nazmul Yeakin Iqra",
+      "commits": 1,
+      "login": "yeakiniqra",
+      "avatar": "https://avatars.githubusercontent.com/u/108855634?v=4&s=48"
     },
     {
       "name": "Pranesh Nur",
@@ -147,12 +159,6 @@
       "commits": 1,
       "login": "Staudey",
       "avatar": "https://avatars.githubusercontent.com/u/6317346?v=4&s=48"
-    },
-    {
-      "name": "yeakiniqra",
-      "commits": 1,
-      "login": "yeakiniqra",
-      "avatar": "https://avatars.githubusercontent.com/u/108855634?v=4&s=48"
     }
   ]
 }

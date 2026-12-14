@@ -48,9 +48,9 @@ export default function ThanksPage() {
         <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">Thanks</h1>
         <p className="text-fd-muted-foreground mt-3 text-lg">All-time OpenBangla contributors</p>
         <p className="text-fd-muted-foreground mt-4 max-w-2xl leading-relaxed">
-          OpenBangla exists because of the people below. Thank you for every commit. The list counts
-          commits on the default branch of each repository in the OpenBangla organization, excluding
-          merge commits.
+          OpenBangla exists because of the people below. Thank you for every commit. We count
+          commits on the default branch of each OpenBangla repository, excluding merges and commits
+          by bots.
         </p>
 
         <dl className="border-fd-border bg-fd-card mt-8 grid grid-cols-3 overflow-hidden rounded-xl border">
