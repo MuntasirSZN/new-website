@@ -6,7 +6,6 @@ export const dynamicParams = false;
 
 const media = new Map([
   ["openbangla-keyboard.webm", "video/webm"],
-  ["openbangla-keyboard.mp4", "video/mp4"],
   ["openbangla-keyboard.webp", "image/webp"],
 ]);
 
