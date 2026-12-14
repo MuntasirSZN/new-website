@@ -5,6 +5,8 @@ import type { NextConfig } from "next";
 
 const withMDX = createMDX();
 
+const basePath = "/new-website";
+
 const config: NextConfig = {
   output: "export",
   reactStrictMode: true,
@@ -12,9 +14,10 @@ const config: NextConfig = {
     unoptimized: true,
     remotePatterns: [{ protocol: "https", hostname: "avatars.githubusercontent.com" }],
   },
-  basePath: "/new-website",
-  assetPrefix: "/new-website",
-  distDir: "out/new-website",
+  basePath,
+  assetPrefix: basePath,
+  distDir: `out${basePath}`,
+  env: { NEXT_PUBLIC_BASE_PATH: basePath },
 };
 
 export default withMDX(config);

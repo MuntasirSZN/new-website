@@ -2,20 +2,16 @@
 
 import { llms, loader } from "fumadocs-core/source";
 import { metaSchema, pageSchema } from "fumadocs-core/source/schema";
-import { defineDocs } from "fumadocs-mdx/macro";
-import { defineCollections } from "fumadocs-mdx/macro";
+import { defineCollections, defineDocs } from "fumadocs-mdx/macro";
 
 import { type BlogAuthor, blogPageSchema } from "@/lib/blog";
 
-import { docsRoute } from "./shared";
+import { docsRoute, getMarkdownUrl } from "./shared";
 
 const docs = defineDocs({
   dir: "content/docs",
   docs: {
     schema: pageSchema,
-    postprocess: {
-      includeProcessedMarkdown: true,
-    },
   },
   meta: {
     schema: metaSchema,
@@ -33,6 +29,7 @@ export const docsLlms = llms(source, {
   renderPage: async (page) => `# ${page.data.title} (${page.url})
 
 ${await page.data.getText("processed")}`,
+  renderUrl: ({ url }) => (/^\/.*\.(md|txt)$/.test(url) ? getMarkdownUrl(url) : url),
 });
 
 const blog = defineCollections({

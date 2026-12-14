@@ -6,6 +6,7 @@ import {
   type ReactNode,
   useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -193,13 +194,18 @@ function ThumbTrack({ computed, thumbBox }: { computed: ComputedSVG; thumbBox: b
     return out;
   }
 
-  Primitive.useTOCListener((items) => {
+  function updateTrack(items: Primitive.TOCItemInfo[]) {
     const element = ref.current;
     if (!element) return;
 
     for (const [k, v] of Object.entries(calculate(items))) {
       element.style.setProperty(k, v);
     }
+  }
+
+  Primitive.useTOCListener(updateTrack);
+  useLayoutEffect(() => {
+    updateTrack(tocInfo.get());
   });
 
   return (
@@ -209,7 +215,6 @@ function ThumbTrack({ computed, thumbBox }: { computed: ComputedSVG; thumbBox: b
       style={{
         width: computed.width,
         height: computed.height,
-        ...calculate(tocInfo.get()),
       }}
     >
       <svg

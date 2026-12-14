@@ -3,21 +3,15 @@ import { createGetUrl } from "fumadocs-core/source";
 export const appName = "OpenBangla Keyboard";
 export const docsRoute = "/docs";
 export const docsImageRoute = "/og/docs";
-export const docsContentRoute = "/llms.mdx/docs";
 
-// fill this with your actual GitHub info, for example:
 export const gitConfig = {
   user: "openbangla",
   repo: "new-website",
   branch: "main",
 };
 
-const getContentUrl = createGetUrl(docsContentRoute);
-
-export function getPageMarkdownUrl(page: { slugs: string[]; locale?: string }) {
-  const segments = [...page.slugs, "content.md"];
-
-  return { segments, url: getContentUrl(segments, page.locale) };
+export function getMarkdownUrl(path: string) {
+  return `${process.env.NEXT_PUBLIC_BASE_PATH}/llms.mdx${path}`;
 }
 
 const getImageUrl = createGetUrl(docsImageRoute);

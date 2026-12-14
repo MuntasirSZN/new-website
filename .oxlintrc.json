@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["typescript", "unicorn", "oxc"],
+  "plugins": ["typescript", "unicorn", "oxc", "react", "import", "nextjs"],
   "categories": {
     "correctness": "error"
   },
@@ -10,5 +10,14 @@
   "rules": {},
   "env": {
     "builtin": true
-  }
+  },
+  "settings": {
+    "react": {
+      "version": "19.3.1"
+    },
+    "tailwindcss": {
+      "callees": ["clsx", "cva", "cn"]
+    }
+  },
+  "ignorePatterns": ["node_modules/", "dist/"]
 }

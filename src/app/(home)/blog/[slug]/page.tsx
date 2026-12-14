@@ -25,10 +25,10 @@ export default async function Page(props: PageProps<"/blog/[slug]">) {
   if (!page || !found) notFound();
 
   const { post, newer, older } = found;
-  const MDX = page.data.body;
+  const { body: MDX, toc } = await page.data.load();
 
   return (
-    <BlogPage toc={page.data.toc}>
+    <BlogPage toc={toc}>
       <BlogHeader>
         <BlogBackLink href="/blog" />
         <BlogTitle>{post.title}</BlogTitle>
