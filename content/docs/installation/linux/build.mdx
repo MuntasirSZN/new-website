@@ -180,15 +180,26 @@ sudo cmake --install .
 
 <Step>
 
-### Log out and log back in
+### Restart your input method framework
 
-Log out and log back in to restart the input method.
+Run the command for your active [input method framework](/docs/installation/linux/imf) so it can detect OpenBangla Keyboard.
 
-<Callout title="Warning" type="warn">
+<Tabs items={["IBus", "Fcitx 5"]}>
+<Tab value="IBus">
 
-Make sure to save your work before logging out, as all running applications will be closed.
+```sh
+ibus restart
+```
 
-</Callout>
+</Tab>
+<Tab value="Fcitx 5">
+
+```sh
+fcitx5 -r -d
+```
+
+</Tab>
+</Tabs>
 
 </Step>
 </Steps>
