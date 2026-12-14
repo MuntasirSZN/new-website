@@ -1,0 +1,48 @@
+---
+title: Build from Source
+description: Build a macOS installer for OpenBangla Keyboard on Apple silicon or Intel.
+---
+
+These steps use the experimental [macOS port](https://github.com/OpenBangla/OpenBangla-Keyboard/blob/develop/macOS.md) on the `develop` branch and follow the project’s [macOS build workflow](https://github.com/OpenBangla/OpenBangla-Keyboard/blob/develop/.github/workflows/ci.yml).
+
+## Install the build tools
+
+Install the full [Xcode](https://developer.apple.com/xcode/) app for `xcodebuild` and Swift 5.9 or later.
+Open Xcode to finish setup, then select your Xcode version under **Xcode → Settings → Locations → Command Line Tools**.
+
+Install [Homebrew](https://brew.sh/) and [Rust with rustup](https://rust-lang.org/tools/install/). Open a new Terminal window and install CMake 3.29 or later, Qt 5, Zstandard, and Ninja.
+
+```sh
+brew install cmake qt@5 zstd ninja
+```
+
+## Build OpenBangla Keyboard
+
+Clone the repository with its submodules, including Riti and Corrosion.
+
+```sh
+git clone --branch develop --recurse-submodules https://github.com/OpenBangla/OpenBangla-Keyboard.git
+cd OpenBangla-Keyboard
+```
+
+Add Qt’s tools to your `PATH` and tell CMake where Homebrew installed Qt and Zstandard.
+Using `brew --prefix` picks up the correct Qt path on both Apple silicon (`/opt/homebrew/opt/qt@5`) and Intel (`/usr/local/opt/qt@5`).
+
+```sh
+export PATH="$(brew --prefix qt@5)/bin:$PATH"
+cmake -S . -B build -G Ninja \
+  -DCMAKE_PREFIX_PATH="$(brew --prefix qt@5);$(brew --prefix zstd)"
+cmake --build build
+```
+
+## Create the installer
+
+Run CPack from the build directory to package the app and the input method together.
+
+```sh
+cd build
+cpack -G productbuild
+```
+
+CPack creates `OpenBangla-Keyboard-<version>.pkg` in the `build` directory.
+[Run the installer](/docs/installation/macos#run-the-installer) and test Bangla input in TextEdit.

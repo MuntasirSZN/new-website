@@ -1,0 +1,57 @@
+---
+title: Standard Installation
+description: Install OpenBangla Keyboard on macOS and test Bangla input in TextEdit.
+---
+
+import { Step, Steps } from "fumadocs-ui/components/steps";
+
+<Callout type="info" title="Experimental macOS support">
+  A macOS installer isn’t available yet on [GitHub
+  Releases](https://github.com/OpenBangla/OpenBangla-Keyboard/releases). You can [build one from
+  source](/docs/installation/macos/build) or wait for a macOS release.
+</Callout>
+
+<Steps>
+<Step>
+
+## Choose the installer
+
+When a macOS release is available, download the `.pkg` file under **Assets** on [GitHub Releases](https://github.com/OpenBangla/OpenBangla-Keyboard/releases).
+If there are separate packages, open **Apple menu → About This Mac** to check which one you need.
+
+- If you see **Chip**, choose Apple silicon (`arm64`).
+- If you see **Processor**, choose Intel (`x86_64`).
+
+</Step>
+<Step>
+
+## Run the installer
+
+Double-click the `.pkg` file in Finder and follow the prompts. Enter an administrator password if asked.
+The installer adds **OpenBangla Keyboard** to **Applications** and tries to enable the **OpenBangla** input source automatically.
+
+Open **OpenBangla Keyboard** from **Applications** to set up your [keyboard layouts](/docs/usage).
+
+</Step>
+<Step>
+
+## Test Bangla input
+
+Open a new document in **TextEdit**. Click the **Input menu** in the menu bar and choose **OpenBangla**.
+If it’s missing, [add it manually](#if-openbangla-is-missing-from-the-input-menu).
+
+With the default [Avro Phonetic](/docs/usage/avro-phonetic) layout, type `ami` and press **Space**. You should see **আমি**.
+
+Press **Control + Space** to switch back to your previous input source.
+
+</Step>
+</Steps>
+
+## If OpenBangla is missing from the Input menu
+
+Log out of your Mac and log back in. If **OpenBangla** is still missing, add it manually.
+
+1. Open **System Settings → Keyboard**.
+2. Under **Text Input**, click **Edit** next to **Input Sources**.
+3. Click **+**, search for **Bangla** or **Bengali**, select **OpenBangla**, and click **Add**.
+4. Return to TextEdit and [test Bangla input](#test-bangla-input) again.
