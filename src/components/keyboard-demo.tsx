@@ -1,40 +1,63 @@
 "use client";
 
+import { useTheme } from "fumadocs-ui/provider/base";
 import { Pause, Play } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 const demo = `${process.env.NEXT_PUBLIC_BASE_PATH}/media/openbangla-keyboard`;
 
+function loadThemeVideo(player: HTMLVideoElement, autoplay: boolean) {
+  // Browsers need load() to reselect a codec after <source> URLs change.
+  const position = player.currentTime;
+  const resume = player.currentSrc ? !player.paused : autoplay;
+  if (!resume && position === 0) return;
+  if (position > 0) player.preload = "auto";
+  player.load();
+  function restorePosition() {
+    player.currentTime = position;
+  }
+  if (position > 0) player.addEventListener("loadedmetadata", restorePosition, { once: true });
+  if (resume) void player.play().catch(() => {});
+  return () => player.removeEventListener("loadedmetadata", restorePosition);
+}
+
 export function KeyboardDemo() {
-  const video = useRef<HTMLVideoElement>(null);
+  const { resolvedTheme } = useTheme();
+  const [player, setPlayer] = useState<HTMLVideoElement | null>(null);
+  // Wait for hydration before requesting a theme-specific poster or video.
+  const source =
+    player && resolvedTheme ? `${demo}-${resolvedTheme === "dark" ? "dark" : "light"}` : undefined;
   const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
-    const player = video.current;
-    if (!player) return;
+    if (!player || !source) return;
 
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (!motion.matches) void player.play().catch(() => {});
+    const cleanup = loadThemeVideo(player, !motion.matches);
 
     function onChange() {
       if (motion.matches) player?.pause();
     }
 
     motion.addEventListener("change", onChange);
-    return () => motion.removeEventListener("change", onChange);
-  }, []);
+    return () => {
+      cleanup?.();
+      motion.removeEventListener("change", onChange);
+    };
+  }, [player, source]);
 
   function togglePlayback() {
-    const player = video.current;
     if (!player) return;
-    if (player.paused) void player.play().catch(() => {});
-    else player.pause();
+    if (player.paused) {
+      if (player.currentTime === 0) player.load();
+      void player.play().catch(() => {});
+    } else player.pause();
   }
 
   return (
     <figure className="border-fd-border relative overflow-hidden rounded-2xl border">
       <video
-        ref={video}
+        ref={setPlayer}
         aria-label="OpenBangla Keyboard typing demo"
         className="aspect-video w-full"
         width={1920}
@@ -43,12 +66,16 @@ export function KeyboardDemo() {
         loop
         playsInline
         preload="none"
-        poster={`${demo}.webp`}
+        poster={source ? `${source}.webp` : undefined}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
       >
-        <source src={`${demo}-av1-1080p60.webm`} type='video/webm; codecs="av01.0.09M.08"' />
-        <source src={`${demo}-vp9-1080p60.webm`} type='video/webm; codecs="vp9"' />
+        {source && (
+          <>
+            <source src={`${source}-av1-1080p60.webm`} type='video/webm; codecs="av01.0.09M.08"' />
+            <source src={`${source}-vp9-1080p60.webm`} type='video/webm; codecs="vp9"' />
+          </>
+        )}
       </video>
       <button
         type="button"
