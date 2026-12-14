@@ -1,0 +1,63 @@
+---
+title: Create a Fixed Layout
+description: OBK Layout Editor দিয়ে নিজের পছন্দমতো fixed layout তৈরি করে OpenBangla Keyboard 3.0-এ ব্যবহার করুন।
+---
+
+ধরুন, আপনি `K` চাপলে ক আর `Shift+K` চাপলে খ লিখতে চান। এই উদাহরণে `K`, `A`, `M` ও `H` সাজিয়ে ‘খাম’, ‘মাঘ’ ও ‘আম্মা’ লিখবেন।
+
+## Start a new layout
+
+1. ব্রাউজারে [OBK Layout Editor](https://openbangla.org/layout-editor/) খুলুন।
+2. **New → Blank** নির্বাচন করুন। পরিচিত কোনো layout বদলে নিতে চাইলে **New** menu-র **From examples** থেকে সেটি বেছে নিন।
+3. **Layout information** অংশে **Layout name** ঘরে নতুন একটি নাম দিন, যেমন `Amar Layout`। এই নামেই layout-টি OpenBangla Keyboard-এর menu-তে দেখাবে। **Version**, **Developer** ও **Comment** চাইলে ফাঁকা রাখতে পারেন।
+
+## Assign characters to keys
+
+পর্দার কিবোর্ডে `K`-তে click করুন। **Edit layout key** অংশে চারটি [layer](/docs/usage/fixed-layout-features#layout-layers)-এর জন্য চারটি ঘর দেখতে পাবেন।
+
+**Normal** ঘরে `k` মুছে ক আর **Shift** ঘরে `K` মুছে খ লিখুন। **AltGr** ঘরে গ ও **Shift + AltGr** ঘরে ঘ বসান। চাইলে নিচের সারণি থেকে বর্ণগুলো copy করে সংশ্লিষ্ট ঘরে paste করতে পারেন।
+
+![OBK Layout Editor-এ K-এর চারটি layer-এ ক, খ, গ ও ঘ এবং Character preview-তে তাদের Unicode মান](images/layout-editor.webp)
+
+**Character preview**-তে বর্ণগুলো মিলিয়ে **Done** চাপুন। একইভাবে বাকি তিনটি key-তে নিচের বর্ণ ও চিহ্নগুলো বসান। ড্যাশ (—) দেওয়া ঘরগুলো অপরিবর্তিত রাখুন।
+
+| Key | Normal | Shift | AltGr | Shift + AltGr |
+| :-- | :----- | :---- | :---- | :------------ |
+| `K` | ক      | খ     | গ     | ঘ             |
+| `A` | া      | আ     | —     | —             |
+| `M` | ম      | —     | —     | —             |
+| `H` | ্       | —     | —     | —             |
+
+`A`-এর **Normal** ঘরে শুধু আ-কার (`U+09BE`), **Shift** ঘরে আ (`U+0986`) আর `H`-এর **Normal** ঘরে শুধু হসন্ত (`U+09CD`) থাকবে। **Character preview**-তে চিহ্নের নিচে এই মানগুলো দেখতে পাবেন।
+
+কিবোর্ডের ছবিতে প্রথমে **Normal** ও **Shift** layer দেখা যায়। ছবিতে **Alt Gr** চাপলে **AltGr** ও **Shift + AltGr** layer দেখতে পাবেন। আলাদা করে কিবোর্ডের ছবি তৈরি করতে হয় না।
+
+## Save and install
+
+1. **Save** চাপুন। উদাহরণটির ফাইলের নাম হবে `Amar Layout.json`।
+2. [OpenBangla Keyboard](/docs/installation)-এর toolbar থেকে [Change Layout](/docs/usage#change-layouts) → **Install a layout** নির্বাচন করুন।
+3. **Select Keyboard Layout** থেকে সংরক্ষিত `.json` ফাইলটি খুলুন। **Layout Installed Successfully** দেখালে **OK** চাপুন।
+4. আবার **Change Layout** খুলে **Amar Layout** নির্বাচন করুন।
+
+## Test your layout
+
+যেকোনো text editor-এ বাংলা input mode চালু করুন। `+` দিয়ে দেখানো key-গুলো একসঙ্গে আর তীরচিহ্ন (→) দিয়ে দেখানো key-গুলো একের পর এক চাপুন। `AltGr`-এর জন্য ডান পাশের `Alt` বা `Ctrl+Alt` ব্যবহার করুন।
+
+| Key sequence                      | Output |
+| :-------------------------------- | :----- |
+| `K` → `A` → `K`                   | কাক    |
+| `Shift+K` → `A` → `M`             | খাম    |
+| `AltGr+K` → `A`                   | গা     |
+| `M` → `A` → `Shift+AltGr+K`       | মাঘ    |
+| `Shift+A` → `M` → `H` → `M` → `A` | আম্মা   |
+
+‘আম্মা’ লেখার সময় দুই ম-এর মাঝে হসন্ত দিয়ে ম্ম তৈরি হয়েছে। তাই ম্ম লেখার জন্য আলাদা key লাগেনি।
+
+## Edit a saved layout
+
+Editor-এ **Open** চেপে আপনার fixed layout-এর `.json` ফাইলটি খুলুন। বাকি key-গুলো সাজাতে [Borno keymap](/docs/usage/borno/keymap) দেখে নিতে পারেন।
+
+- একই ঘরে একাধিক বর্ণ বা চিহ্ন বসাতে পারেন। যেমন, রেফের জন্য র-এর পরে হসন্ত (`র্`), র-ফলার জন্য হসন্তের পরে র (`্র`) আর য-ফলার জন্য হসন্তের পরে য (`্য`) বসান।
+- [ZWNJ বা ZWJ](/docs/usage/fixed-layout-features#hasanta-zwnj-and-zwj) বসাতে **Special characters** অংশে চিহ্নটির ওপর click করে সেটি copy করুন, তারপর পছন্দের ঘরে paste করুন।
+
+আগের কপিটি install করা থাকলে **Layout name** বদলে **Save** চাপুন। নতুন নামে ফাইলটি সংরক্ষণ করে [আবার install করুন](#save-and-install)। একই নামের ফাইল আগে থেকে থাকলে OpenBangla Keyboard সেটির ওপর নতুন ফাইল লিখতে পারে না।

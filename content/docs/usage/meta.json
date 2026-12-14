@@ -2,6 +2,7 @@
   "pages": [
     "index",
     "fixed-layout-features",
+    "create-fixed-layout",
     "avro-phonetic",
     "avro-easy",
     "borno",
