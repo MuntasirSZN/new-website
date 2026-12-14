@@ -1,6 +1,8 @@
 import { Card, Cards } from "fumadocs-ui/components/card";
 import Link from "next/link";
 
+import { KeyboardDemo } from "@/components/keyboard-demo";
+
 export const metadata = {
   title: "OpenBangla Keyboard",
   description: "A free and open-source Bangla keyboard for Linux, macOS, and Windows.",
@@ -32,27 +34,32 @@ const focusRing =
 export default function HomePage() {
   return (
     <div className="mx-auto w-full max-w-(--fd-layout-width) space-y-20 px-4 py-12">
-      <section className="flex flex-col items-start gap-6">
-        <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">OpenBangla Keyboard</h1>
-        <p className="text-xl sm:text-2xl">Write Bangla on Linux, macOS, and Windows.</p>
-        <p className="text-fd-muted-foreground max-w-xl">
-          A free and open-source Bangla keyboard. Type phonetically or with a layout you already
-          know, and pick from word suggestions as you write.
-        </p>
-        <div className="flex flex-wrap gap-3">
-          <Link
-            href="/docs/installation"
-            className={`bg-brand hover:bg-brand-hover rounded-lg px-5 py-2.5 text-sm font-medium text-white transition-colors ${focusRing}`}
-          >
-            Get started
-          </Link>
-          <a
-            href="https://github.com/OpenBangla/OpenBangla-Keyboard"
-            className={`border-fd-border hover:bg-fd-accent rounded-lg border px-5 py-2.5 text-sm font-medium transition-colors ${focusRing}`}
-          >
-            View on GitHub
-          </a>
+      <section className="grid items-center gap-8 lg:grid-cols-2 lg:gap-10">
+        <div className="flex flex-col items-start gap-6">
+          <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl lg:text-4xl xl:text-5xl">
+            OpenBangla Keyboard
+          </h1>
+          <p className="text-xl sm:text-2xl">Write Bangla on Linux, macOS, and Windows.</p>
+          <p className="text-fd-muted-foreground max-w-xl">
+            A free and open-source Bangla keyboard. Type phonetically or with a layout you already
+            know, and pick from word suggestions as you write.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/docs/installation"
+              className={`bg-brand hover:bg-brand-hover rounded-lg px-5 py-2.5 text-sm font-medium text-white transition-colors ${focusRing}`}
+            >
+              Get started
+            </Link>
+            <a
+              href="https://github.com/OpenBangla/OpenBangla-Keyboard"
+              className={`border-fd-border hover:bg-fd-accent rounded-lg border px-5 py-2.5 text-sm font-medium transition-colors ${focusRing}`}
+            >
+              View on GitHub
+            </a>
+          </div>
         </div>
+        <KeyboardDemo />
       </section>
 
       <section className="space-y-6">

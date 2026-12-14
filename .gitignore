@@ -4,6 +4,9 @@
 # generated content
 .source
 
+# Local promo recordings and editing files
+/promo-assets/
+
 # test & build
 /coverage
 /.cache/
