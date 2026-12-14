@@ -5,7 +5,7 @@ import type { NextConfig } from "next";
 
 const withMDX = createMDX();
 
-const basePath = "/new-website";
+const basePath = process.env.NODE_ENV === "production" ? "/new-website" : "";
 
 const config: NextConfig = {
   output: "export",
@@ -15,8 +15,7 @@ const config: NextConfig = {
     remotePatterns: [{ protocol: "https", hostname: "avatars.githubusercontent.com" }],
   },
   basePath,
-  assetPrefix: basePath,
-  distDir: `out${basePath}`,
+  distDir: basePath ? `out${basePath}` : ".next",
   env: { NEXT_PUBLIC_BASE_PATH: basePath },
 };
 
