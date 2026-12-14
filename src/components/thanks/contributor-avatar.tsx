@@ -12,20 +12,15 @@ function initials(name: string) {
     .join("");
 }
 
-/**
- * A contributor's GitHub avatar over their initials. The initials render first
- * so a missing profile or a failed image request still leaves a readable badge.
- */
 export function ContributorAvatar({ name, avatar }: { name: string; avatar?: string }) {
-  const [failed, setFailed] = useState(false);
+  const [failedAvatar, setFailedAvatar] = useState<string>();
 
   return (
     <span
       aria-hidden
-      className="border-fd-border bg-fd-muted text-fd-muted-foreground relative flex size-6 shrink-0 items-center justify-center overflow-hidden rounded-full border text-[10px] font-medium tracking-wide uppercase"
+      className="border-fd-border bg-fd-muted text-fd-muted-foreground flex size-6 shrink-0 items-center justify-center overflow-hidden rounded-full border text-[10px] font-medium tracking-wide uppercase"
     >
-      {initials(name)}
-      {avatar && !failed && (
+      {avatar && avatar !== failedAvatar ? (
         <Image
           src={avatar}
           alt=""
@@ -34,13 +29,15 @@ export function ContributorAvatar({ name, avatar }: { name: string; avatar?: str
           loading="lazy"
           decoding="async"
           referrerPolicy="no-referrer"
-          onError={() => setFailed(true)}
+          onError={() => setFailedAvatar(avatar)}
           ref={(image) => {
             // An image that failed before hydration never fires onError.
-            if (image?.complete && image.naturalWidth === 0) setFailed(true);
+            if (image?.complete && image.naturalWidth === 0) setFailedAvatar(avatar);
           }}
-          className="absolute inset-0 size-full object-cover"
+          className="size-full object-cover"
         />
+      ) : (
+        initials(name)
       )}
     </span>
   );
