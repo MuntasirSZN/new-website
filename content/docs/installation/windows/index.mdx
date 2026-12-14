@@ -1,0 +1,57 @@
+---
+title: Standard Installation
+description: Install OpenBangla Keyboard on Windows and test Bangla input.
+---
+
+import { Step, Steps } from "fumadocs-ui/components/steps";
+
+<Callout type="info" title="Windows installer availability">
+  A Windows installer isn’t available yet on [GitHub
+  Releases](https://github.com/OpenBangla/OpenBangla-Keyboard/releases). You can [build one from
+  source](/docs/installation/windows/build) or wait for a Windows release.
+</Callout>
+
+<Steps>
+<Step>
+
+## Choose the installer
+
+Open **Settings → System → About** and check **System type** under **Device specifications**.
+When a Windows release is available, download the matching file from **Assets** on [GitHub Releases](https://github.com/OpenBangla/OpenBangla-Keyboard/releases).
+
+| Processor          | Installer filename ends in |
+| ------------------ | -------------------------- |
+| x64 (Intel or AMD) | `-x86_64.exe`              |
+| ARM64              | `-aarch64.exe`             |
+
+</Step>
+<Step>
+
+## Run the installer
+
+Double-click the `.exe` file, approve the Windows administrator prompt, and follow the setup wizard.
+The installer adds **OpenBangla Keyboard** to the Start menu and registers it as a Windows input method.
+
+</Step>
+<Step>
+
+## Test Bangla input
+
+Open Notepad and press **Windows + Space**. Select **OpenBangla**, the input method registered for **Bangla (Bangladesh)**.
+With the default [Avro Phonetic](/docs/usage/avro-phonetic) layout, type `ami` and press **Space**. You should see **আমি**.
+
+To [choose a different layout](/docs/usage), open **OpenBangla Keyboard** from the Start menu.
+
+</Step>
+</Steps>
+
+## If OpenBangla Keyboard is missing
+
+If the keyboard doesn’t appear in the input switcher, check your [Windows language settings](https://support.microsoft.com/en-us/windows/hardware/input-devices/manage-the-language-and-keyboard-input-layout-settings-in-windows).
+
+1. On Windows 11, open **Settings → Time & language → Language & region**.
+2. If **Bangla (Bangladesh)** is missing from **Preferred languages**, select **Add a language** and install it. You can keep your current Windows display language.
+3. Select **…** next to **Bangla (Bangladesh)**, then **Language options**. Under **Keyboards**, select **Add a keyboard → OpenBangla** if it isn’t already listed.
+4. Return to Notepad and [test Bangla input](#test-bangla-input) again.
+
+If the installer reported a registration error, include the error code, Windows version, and processor type when you [report the issue](https://github.com/OpenBangla/OpenBangla-Keyboard/issues).

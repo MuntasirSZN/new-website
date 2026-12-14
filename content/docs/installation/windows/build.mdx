@@ -1,0 +1,92 @@
+---
+title: Build from Source
+description: Build an OpenBangla Keyboard installer for Windows on x64 or ARM64.
+---
+
+import { Tab, Tabs } from "fumadocs-ui/components/tabs";
+
+These steps use the [`develop` branch](https://github.com/OpenBangla/OpenBangla-Keyboard/tree/develop) and the project’s [Windows packaging workflow](https://github.com/OpenBangla/OpenBangla-Keyboard/blob/develop/.github/workflows/deploy.yml).
+
+## Build the installer
+
+Install the latest version of [NSIS 3](https://nsis.sourceforge.io/Download) and follow the instructions for your processor. To check your processor type, open **Settings → System → About** and look for **System type**.
+
+<Tabs items={["x64", "ARM64"]}>
+<Tab value="x64">
+
+Install these tools before opening PowerShell.
+
+- [Git for Windows](https://gitforwindows.org/) and [Python 3](https://www.python.org/downloads/windows/) with the `py` launcher
+- [Visual Studio](https://learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation) 2022 or later with **Desktop development with C++**, including the x64 and x86 MSVC tools, Windows SDK, and vcpkg
+- [CMake](https://cmake.org/download/) 3.29 or later on your `PATH`
+- [Rust via rustup](https://rust-lang.org/tools/install/) with the default `x86_64-pc-windows-msvc` toolchain
+
+Open **Developer PowerShell for Visual Studio** in a directory where you can create files.
+Install Qt 5.15.2 with [aqtinstall](https://aqtinstall.readthedocs.io/en/stable/getting_started.html) and add the Rust target for 32-bit applications.
+
+```powershell
+py -m pip install aqtinstall
+py -m aqt install-qt windows desktop 5.15.2 win64_msvc2019_64 -O "$HOME\Qt"
+rustup target add i686-pc-windows-msvc
+```
+
+Clone the repository with its submodules. Configure CMake to use Qt and Visual Studio’s bundled vcpkg, which installs Zstandard from the project manifest.
+
+```powershell
+git clone --branch develop --recurse-submodules https://github.com/OpenBangla/OpenBangla-Keyboard.git
+Set-Location OpenBangla-Keyboard
+
+$qt = "$HOME\Qt\5.15.2\msvc2019_64"
+$vcpkg = Join-Path $env:VSINSTALLDIR "VC\vcpkg"
+$env:Path = "$qt\bin;$env:Path"
+cmake -S . -B build -A x64 `
+  "-DCMAKE_PREFIX_PATH=$qt" `
+  "-DCMAKE_TOOLCHAIN_FILE=$vcpkg\scripts\buildsystems\vcpkg.cmake" `
+  -DVCPKG_TARGET_TRIPLET=x64-windows
+```
+
+Build and package the release in the same PowerShell window.
+
+```powershell
+cmake --build build --config Release
+Set-Location build
+cpack -G NSIS -C Release
+```
+
+</Tab>
+<Tab value="ARM64">
+
+On Windows 11 for ARM64, install [MSYS2](https://www.msys2.org/docs/arm64/) and open its **CLANGARM64** terminal.
+Update MSYS2. If prompted to close the terminal, reopen **CLANGARM64** and run the update again.
+
+```bash
+pacman -Syu
+```
+
+Install Git and the ARM64 build dependencies.
+
+```bash
+pacman -S --needed git \
+  mingw-w64-clang-aarch64-{clang,cmake,ninja,rust,zstd} \
+  mingw-w64-clang-aarch64-{qt5-base,qt5-svg,qt5-tools}
+```
+
+Clone the repository with its submodules, then build and package it. Adjust the NSIS path if you installed it elsewhere.
+
+```bash
+git clone --branch develop --recurse-submodules https://github.com/OpenBangla/OpenBangla-Keyboard.git
+cd OpenBangla-Keyboard
+export PATH="/c/Program Files (x86)/NSIS:$PATH"
+cmake -S . -B build -G Ninja
+cmake --build build
+cd build
+cpack -G NSIS
+```
+
+</Tab>
+</Tabs>
+
+## Install and test
+
+CPack creates `OpenBangla-Keyboard-<version>-x86_64.exe` or `OpenBangla-Keyboard-<version>-aarch64.exe` in the `build` directory.
+[Run the installer](/docs/installation/windows#run-the-installer) and test Bangla input in Notepad.
