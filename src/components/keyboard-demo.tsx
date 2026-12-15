@@ -2,85 +2,118 @@
 
 import { useTheme } from "fumadocs-ui/provider/base";
 import { Pause, Play } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
+type Theme = "light" | "dark";
 
 const demo = `${process.env.NEXT_PUBLIC_BASE_PATH}/media/openbangla-keyboard`;
-
-function loadThemeVideo(player: HTMLVideoElement, autoplay: boolean) {
-  // Browsers need load() to reselect a codec after <source> URLs change.
-  const position = player.currentTime;
-  const resume = player.currentSrc ? !player.paused : autoplay;
-  if (!resume && position === 0) return;
-  if (position > 0) player.preload = "auto";
-  player.load();
-  function restorePosition() {
-    player.currentTime = position;
-  }
-  if (position > 0) player.addEventListener("loadedmetadata", restorePosition, { once: true });
-  if (resume) void player.play().catch(() => {});
-  return () => player.removeEventListener("loadedmetadata", restorePosition);
-}
+const themes: Theme[] = ["light", "dark"];
 
 export function KeyboardDemo() {
   const { resolvedTheme } = useTheme();
-  const [player, setPlayer] = useState<HTMLVideoElement | null>(null);
-  // Wait for hydration before requesting a theme-specific poster or video.
-  const source =
-    player && resolvedTheme ? `${demo}-${resolvedTheme === "dark" ? "dark" : "light"}` : undefined;
+  const playersRef = useRef<Record<Theme, HTMLVideoElement | null>>({ light: null, dark: null });
+  const [visibleTheme, setVisibleTheme] = useState<Theme | null>(null);
   const [playing, setPlaying] = useState(false);
+  const [hasPlayed, setHasPlayed] = useState(false);
+
+  // A theme switch fires both play and pause. Read the pair's final state.
+  function syncPlayback() {
+    setPlaying(themes.some((theme) => playersRef.current[theme]?.paused === false));
+  }
 
   useEffect(() => {
-    if (!player || !source) return;
-
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const cleanup = loadThemeVideo(player, !motion.matches);
+    function onMotionChange() {
+      if (motion.matches) themes.forEach((theme) => playersRef.current[theme]?.pause());
+    }
+    motion.addEventListener("change", onMotionChange);
+    return () => motion.removeEventListener("change", onMotionChange);
+  }, []);
 
-    function onChange() {
-      if (motion.matches) player?.pause();
+  useEffect(() => {
+    if (!resolvedTheme) return;
+
+    const theme = resolvedTheme === "dark" ? "dark" : "light";
+    if (visibleTheme === theme) return;
+    const target = playersRef.current[theme];
+    const current = visibleTheme && playersRef.current[visibleTheme];
+    if (!target) return;
+
+    // Until the visitor presses Play, only switch posters.
+    if (!current || (current.paused && current.currentTime === 0)) {
+      setVisibleTheme(theme);
+      return;
     }
 
-    motion.addEventListener("change", onChange);
-    return () => {
-      cleanup?.();
-      motion.removeEventListener("change", onChange);
+    const swap = () => {
+      setVisibleTheme(theme);
+      if (!current.paused) void target.play().catch(syncPlayback);
+      current.pause();
     };
-  }, [player, source]);
+
+    const seekThenSwap = () => {
+      const position = current.currentTime;
+      if (Math.abs(target.currentTime - position) < 1 / 60) swap();
+      else {
+        target.addEventListener("seeked", swap, { once: true });
+        target.currentTime = position;
+      }
+    };
+
+    // Keep the current frame visible until the incoming video has caught up.
+    if (target.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) seekThenSwap();
+    else {
+      target.preload = "auto";
+      target.addEventListener("loadeddata", seekThenSwap, { once: true });
+      target.load();
+    }
+
+    return () => {
+      target.removeEventListener("loadeddata", seekThenSwap);
+      target.removeEventListener("seeked", swap);
+    };
+  }, [resolvedTheme, visibleTheme]);
 
   function togglePlayback() {
+    const player = visibleTheme && playersRef.current[visibleTheme];
     if (!player) return;
-    if (player.paused) {
-      if (player.currentTime === 0) player.load();
-      void player.play().catch(() => {});
-    } else player.pause();
+    if (player.paused) void player.play().catch(syncPlayback);
+    else player.pause();
   }
 
   return (
-    <figure className="border-fd-border relative overflow-hidden rounded-2xl border">
-      <video
-        ref={setPlayer}
-        aria-label="OpenBangla Keyboard typing demo"
-        className="aspect-video w-full"
-        width={1920}
-        height={1080}
-        muted
-        loop
-        playsInline
-        preload="none"
-        poster={source ? `${source}.webp` : undefined}
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-      >
-        {source && (
-          <>
-            <source src={`${source}-av1-1080p60.webm`} type='video/webm; codecs="av01.0.09M.08"' />
-            <source src={`${source}-vp9-1080p60.webm`} type='video/webm; codecs="vp9"' />
-          </>
-        )}
-      </video>
+    <figure className="border-fd-border relative aspect-video overflow-hidden rounded-2xl border">
+      {themes.map((theme) => (
+        <video
+          key={theme}
+          ref={(el) => {
+            playersRef.current[theme] = el;
+          }}
+          aria-label="OpenBangla Keyboard typing demo"
+          aria-hidden={visibleTheme !== theme}
+          className="absolute inset-0 h-full w-full transition-opacity duration-200 aria-[hidden=true]:opacity-0 motion-reduce:transition-none"
+          width={1920}
+          height={1080}
+          muted
+          loop
+          playsInline
+          preload="none"
+          poster={!hasPlayed && visibleTheme === theme ? `${demo}-${theme}.webp` : undefined}
+          onPlaying={() => setHasPlayed(true)}
+          onPlay={syncPlayback}
+          onPause={syncPlayback}
+        >
+          <source
+            src={`${demo}-${theme}-av1-1080p60.webm`}
+            type='video/webm; codecs="av01.0.09M.08"'
+          />
+          <source src={`${demo}-${theme}-vp9-1080p60.webm`} type='video/webm; codecs="vp9"' />
+        </video>
+      ))}
       <button
         type="button"
         aria-label={playing ? "Pause typing demo" : "Play typing demo"}
-        className="absolute bottom-2 left-2 grid size-8 cursor-pointer place-items-center rounded-full bg-black/65 text-white hover:bg-black/85 focus-visible:outline-2 focus-visible:outline-offset-2 sm:bottom-3 sm:left-3 sm:size-9"
+        className="absolute bottom-2 left-2 z-10 grid size-8 cursor-pointer place-items-center rounded-full bg-black/65 text-white hover:bg-black/85 focus-visible:outline-2 focus-visible:outline-offset-2 sm:bottom-3 sm:left-3 sm:size-9"
         onClick={togglePlayback}
       >
         {playing ? <Pause className="size-4" /> : <Play className="size-4" />}
