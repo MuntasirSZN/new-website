@@ -2,12 +2,17 @@
 
 import { useTheme } from "fumadocs-ui/provider/base";
 import { Pause, Play } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 
 type Theme = "light" | "dark";
 
 const demo = `${process.env.NEXT_PUBLIC_BASE_PATH}/media/openbangla-keyboard`;
 const themes: Theme[] = ["light", "dark"];
+// The page's theme class selects a single background image before hydration.
+const posterStyle = {
+  "--poster-light": `url(${demo}-light.webp)`,
+  "--poster-dark": `url(${demo}-dark.webp)`,
+} as CSSProperties;
 
 export function KeyboardDemo() {
   const { resolvedTheme } = useTheme();
@@ -39,7 +44,7 @@ export function KeyboardDemo() {
     const current = visibleTheme && playersRef.current[visibleTheme];
     if (!target) return;
 
-    // Until the visitor presses Play, only switch posters.
+    // Select the player without loading video until the visitor presses Play.
     if (!current || (current.paused && current.currentTime === 0)) {
       setVisibleTheme(theme);
       return;
@@ -98,7 +103,6 @@ export function KeyboardDemo() {
           loop
           playsInline
           preload="none"
-          poster={!hasPlayed && visibleTheme === theme ? `${demo}-${theme}.webp` : undefined}
           onPlaying={() => setHasPlayed(true)}
           onPlay={syncPlayback}
           onPause={syncPlayback}
@@ -110,6 +114,13 @@ export function KeyboardDemo() {
           <source src={`${demo}-${theme}-vp9-1080p60.webm`} type='video/webm; codecs="vp9"' />
         </video>
       ))}
+      {!hasPlayed && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-(image:--poster-light) bg-cover bg-center dark:bg-(image:--poster-dark)"
+          style={posterStyle}
+        />
+      )}
       <button
         type="button"
         aria-label={playing ? "Pause typing demo" : "Play typing demo"}
